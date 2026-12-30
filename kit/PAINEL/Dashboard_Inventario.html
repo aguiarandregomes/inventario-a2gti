@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventário de Equipamentos</title>
+<style>
+:root{
+  /* paleta padrao A2GTI; sobrescrita dinamicamente por config.marca.cores */
+  --primaria:#071D59;
+  --secundaria:#103E9C;
+  --destaque:#0BC5EC;
+  --sucesso:#16A34A;
+  --alerta-alta:#C7402F;
+  --alerta-media:#D97706;
+  --tint:#EAF3FF;
+  --on-dark-2:rgba(255,255,255,.78);
+  --ink:#1A1A1A;
+  --ink-2:#4A5158;
+  --ink-3:#7A838C;
+  --line:#CFD8E6;
+  --line-soft:#E3EAF4;
+  --bg:#EEF2F8;
+  --card:#FFFFFF;
+  --plate:#F6F9FD;
+  --mono:"Cascadia Mono","Cascadia Code",Consolas,"SF Mono",ui-monospace,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+
+/* ---------------------------------------------------------------- cabeçalho */
+.top{
+  background:var(--primaria);
+  background:linear-gradient(105deg, var(--primaria) 0%, var(--secundaria) 100%);
+  color:#fff;
+  border-bottom:3px solid var(--destaque);
+}
+.top-in{
+  max-width:1400px;margin:0 auto;padding:16px 24px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.logo-slot{display:flex;align-items:center;min-height:42px}
+.logo{display:block;max-height:56px;width:auto}
+.logo-txt{
+  font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.08em;
+  color:#fff;text-transform:uppercase;
+}
+.brand{
+  display:flex;flex-direction:column;gap:2px;margin-right:auto;
+  padding-left:22px;border-left:1px solid rgba(255,255,255,.22);
+}
+.brand .eyebrow{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--on-dark-2);
+}
+.brand h1{
+  margin:0;font-size:21px;font-weight:650;letter-spacing:-.02em;
+}
+.hdr-stat{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.hdr-stat b{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1}
+.hdr-stat span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2);
+}
+.hdr-stat.alerta b{color:var(--destaque)}
+
+/* ------------------------------------------------------------------- layout */
+.wrap{max-width:1400px;margin:0 auto;padding:22px 24px 60px}
+
+/* ------------------------------------------------------------- carregamento */
+.load{
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  padding:0;overflow:hidden;
+}
+.load-in{padding:26px 28px}
+.load h2{margin:0 0 6px;font-size:16px;font-weight:650;letter-spacing:-.01em}
+.load p{margin:0 0 18px;color:var(--ink-2);max-width:60ch}
+.drop{
+  border:2px dashed var(--line);border-radius:3px;background:var(--plate);
+  padding:34px 22px;text-align:center;transition:border-color .15s,background .15s;
+}
+.drop.hot{border-color:var(--destaque);background:var(--tint)}
+.drop .mono{font-family:var(--mono);font-size:12px;color:var(--ink-3);display:block;margin-bottom:14px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{
+  background:var(--primaria);color:#fff;border:1px solid var(--primaria);
+  padding:9px 16px;border-radius:2px;font-weight:600;font-size:13px;
+}
+.btn:hover{background:var(--secundaria);border-color:var(--secundaria)}
+.btn.ghost{background:transparent;color:var(--primaria)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.sm{padding:5px 11px;font-size:12px;font-weight:500}
+input[type=file]{display:none}
+.loadmsg{
+  font-family:var(--mono);font-size:12px;padding:10px 28px;border-top:1px solid var(--line-soft);
+  background:var(--plate);color:var(--ink-2);
+}
+.loadmsg .bad{color:var(--alerta-alta)}
+
+/* -------------------------------------------------------------------- abas */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:24px 0 0}
+.tab{
+  background:none;border:none;border-bottom:2px solid transparent;
+  padding:9px 15px;color:var(--ink-2);font-weight:550;font-size:13px;
+}
+.tab[aria-selected=true]{color:var(--primaria);border-bottom-color:var(--destaque)}
+.tab .cnt{
+  font-family:var(--mono);font-size:10.5px;background:var(--line-soft);
+  padding:1px 5px;border-radius:2px;margin-left:6px;color:var(--ink-2);
+}
+.tab[aria-selected=true] .cnt{background:var(--primaria);color:#fff}
+
+/* ------------------------------------------------------------------ filtros */
+.bar{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:14px 0;
+}
+.search{
+  flex:1 1 240px;min-width:200px;
+  border:1px solid var(--line);border-radius:2px;background:var(--card);
+  padding:8px 11px;font-family:var(--mono);font-size:12.5px;color:var(--ink);
+}
+.search::placeholder{color:var(--ink-3)}
+select{
+  border:1px solid var(--line);border-radius:2px;background:var(--card);
+  padding:8px 9px;font-size:12.5px;color:var(--ink);font-family:var(--sans);
+}
+.chip{
+  border:1px solid var(--line);background:var(--card);border-radius:2px;
+  padding:6px 11px;font-size:12px;color:var(--ink-2);font-weight:500;
+}
+.chip[aria-pressed=true]{background:var(--primaria);border-color:var(--primaria);color:#fff}
+.spacer{flex:1}
+
+/* --------------------------------------------------------- plaqueta / linha */
+.plates{display:flex;flex-direction:column;gap:7px}
+.plate{
+  display:grid;
+  grid-template-columns:5px 1fr;
+  background:var(--card);border:1px solid var(--line);border-radius:3px;
+  overflow:hidden;text-align:left;width:100%;padding:0;font-family:inherit;color:inherit;
+  transition:border-color .12s,box-shadow .12s;
+}
+.plate:hover{border-color:var(--primaria);box-shadow:0 1px 0 rgba(26,26,26,.14)}
+.plate .stripe{background:var(--sucesso)}
+.plate.sev-alta .stripe{background:var(--alerta-alta)}
+.plate.sev-media .stripe{background:var(--alerta-media)}
+.plate.sev-baixa .stripe{background:#9AA6B2}
+.plate-body{
+  display:grid;
+  grid-template-columns:minmax(190px,1.5fr) minmax(180px,1.6fr) minmax(150px,1.2fr) 120px 120px;
+  gap:0 18px;align-items:center;padding:11px 16px;
+}
+.cell-id{position:relative;padding-left:16px}
+.cell-id::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:6px;height:6px;border-radius:50%;
+  background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);
+}
+.host{font-family:var(--mono);font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.serial{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.model{font-size:12.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .none{color:var(--alerta-alta);font-family:var(--mono);font-size:11px}
+.lbl{
+  font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:2px;
+}
+.disk{display:flex;flex-direction:column;gap:4px}
+.meter{height:5px;background:var(--line-soft);border-radius:1px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sucesso)}
+.meter.warn i{background:var(--alerta-media)}
+.meter.bad i{background:var(--alerta-alta)}
+.meter-txt{font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.flags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.flag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;
+  padding:2px 5px;border-radius:2px;border:1px solid;white-space:nowrap;
+}
+.flag.alta{color:var(--alerta-alta);border-color:#EBC3BC;background:#FBF0EE}
+.flag.media{color:#8A5A06;border-color:#F0DAAE;background:#FDF6E7}
+.flag.baixa{color:var(--ink-2);border-color:var(--line);background:var(--plate)}
+.flag.ok{color:#1E7A3C;border-color:#BEE6CB;background:#EFF9F2}
+
+/* ------------------------------------------------------------------ tabelas */
+.tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{
+  background:var(--secundaria);color:#fff;text-align:left;padding:9px 12px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  font-weight:500;position:sticky;top:0;white-space:nowrap;
+}
+tbody td{padding:8px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--plate)}
+td.m{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+td.num{font-family:var(--mono);text-align:right;font-size:11.5px}
+tr.clic{cursor:pointer}
+tr.clic:hover td:first-child{text-decoration:underline;text-decoration-color:var(--destaque);text-underline-offset:3px}
+tr.clic:focus-visible{outline:2px solid var(--destaque);outline-offset:-2px}
+.voltar{
+  margin:14px 0 0;background:none;border:1px solid var(--line);border-radius:2px;
+  padding:4px 10px;font-size:12px;color:var(--ink-2);
+}
+.voltar:hover{background:var(--tint);color:var(--ink)}
+.sev{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;padding:2px 6px;border-radius:2px;
+}
+.sev.ALTA{background:#FBF0EE;color:var(--alerta-alta);border:1px solid #EBC3BC}
+.sev.MEDIA{background:#FDF6E7;color:#8A5A06;border:1px solid #F0DAAE}
+.sev.BAIXA{background:var(--plate);color:var(--ink-2);border:1px solid var(--line)}
+
+/* ------------------------------------------------------------------- painel */
+.drawer{
+  position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--card);
+  border-left:1px solid var(--line);box-shadow:-8px 0 28px rgba(20,30,40,.14);
+  transform:translateX(100%);transition:transform .22s ease;z-index:40;
+  display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-hd{
+  background:var(--primaria);
+  background:linear-gradient(105deg, var(--primaria) 0%, var(--secundaria) 100%);
+  color:#fff;padding:16px 20px;display:flex;align-items:flex-start;gap:14px;
+  border-bottom:3px solid var(--destaque);
+}
+.drawer-hd .host{color:#fff;font-size:16px}
+.drawer-hd .serial{color:var(--on-dark-2)}
+.drawer-hd button{
+  margin-left:auto;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;
+  border-radius:2px;padding:3px 9px;font-family:var(--mono);font-size:12px;
+}
+.drawer-bd{overflow:auto;padding:0 20px 40px}
+.sect{border-bottom:1px solid var(--line-soft);padding:15px 0}
+.sect:last-child{border-bottom:none}
+.sect h3{
+  margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--secundaria);font-weight:600;
+}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:12.5px}
+.kv dt{color:var(--ink-3);font-family:var(--mono);font-size:10.5px;padding-top:2px;letter-spacing:.03em}
+.kv dd{margin:0;word-break:break-word}
+.kv dd.m{font-family:var(--mono);font-size:11.5px}
+.kv dd.bad{color:var(--alerta-alta);font-weight:600}
+.swlist{max-height:290px;overflow:auto;border:1px solid var(--line-soft);border-radius:2px}
+.swlist div{
+  display:flex;justify-content:space-between;gap:12px;padding:5px 10px;
+  border-bottom:1px solid var(--line-soft);font-size:12px;
+}
+.swlist div:last-child{border-bottom:none}
+.swlist span:last-child{font-family:var(--mono);font-size:11px;color:var(--ink-3);white-space:nowrap}
+.scrim{
+  position:fixed;inset:0;background:rgba(20,28,36,.34);z-index:30;
+  opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.scrim.open{opacity:1;pointer-events:auto}
+
+/* -------------------------------------------------------------------- vazio */
+.empty{
+  background:var(--card);border:1px dashed var(--line);border-radius:3px;
+  padding:44px 24px;text-align:center;color:var(--ink-2);
+}
+.empty b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}
+.load.compact .load-in{display:none}
+#selo{
+  display:none;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px 20px;background:#EFF9F2;border-bottom:1px solid #BEE6CB;
+}
+#selo.on{display:flex}
+#selo.velho{background:#FDF6E7;border-bottom-color:#F0DAAE}
+#selo .txt{font-size:12.5px;color:var(--ink-2)}
+#selo .txt b{color:var(--ink)}
+#selo .quando{font-family:var(--mono);font-size:11.5px}
+#selo .aviso{color:#8A5A06;font-weight:600}
+.hide{display:none!important}
+.foot{
+  margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);
+  display:flex;gap:18px;flex-wrap:wrap;
+}
+@media (max-width:900px){
+  .plate-body{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .kv{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo-slot" id="logoSlot">
+      <div class="logo-txt" id="logoTxt">INVENTÁRIO</div>
+    </div>
+    <div class="brand">
+      <span class="eyebrow" id="hdrEyebrow">TI · Inventário de equipamentos</span>
+      <h1 id="hdrTitle">Parque de equipamentos</h1>
+    </div>
+    <div class="hdr-stat alerta"><b id="kAcao">—</b><span>precisam de ação</span></div>
+    <div class="hdr-stat"><b id="kTotal">—</b><span>equipamentos</span></div>
+    <div class="hdr-stat"><b id="kSemAv">—</b><span id="kSemAvLbl">sem antivírus em dia</span></div>
+    <div class="hdr-stat"><b id="kSemId">—</b><span>sem usuário</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="load" id="loadBox">
+    <div id="selo">
+      <span class="txt" id="seloTxt"></span>
+      <span class="spacer"></span>
+      <button class="btn ghost sm" id="bManual">Carregar outros arquivos</button>
+    </div>
+    <div class="load-in">
+      <h2>Carregar os arquivos de inventário</h2>
+      <p>Selecione a pasta <b>LOG</b> da biblioteca <span id="lblBib">INVENTARIO</span>, ou arraste os arquivos <code>INV_*.json</code> para a área abaixo. Os dados ficam apenas neste navegador — nada é enviado para nenhum servidor.</p>
+      <div class="drop" id="drop">
+        <span class="mono">arraste os arquivos INV_*.json aqui</span>
+        <div class="btns">
+          <button class="btn" id="bPasta">Selecionar pasta</button>
+          <button class="btn ghost" id="bArq">Selecionar arquivos</button>
+        </div>
+      </div>
+    </div>
+    <div class="loadmsg hide" id="loadMsg"></div>
+  </section>
+  <input type="file" id="fPasta" webkitdirectory directory multiple>
+  <input type="file" id="fArq" multiple accept=".json,application/json">
+
+  <div id="app" class="hide">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true"  data-v="maquinas">Equipamentos <span class="cnt" id="cMaq">0</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-v="alertas">Pendências <span class="cnt" id="cAle">0</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-v="software">Software <span class="cnt" id="cSw">0</span></button>
+    </div>
+
+    <!-- ------------------------------------------------------- equipamentos -->
+    <div id="vMaquinas">
+      <div class="bar">
+        <input class="search" id="q" placeholder="hostname, série, modelo, usuário, Device ID…">
+        <button class="chip" id="fAcao" aria-pressed="false">Só com pendência</button>
+        <select id="fFab"><option value="">Todo fabricante</option></select>
+        <select id="fIng"><option value="">Todo tipo de ingresso</option></select>
+        <select id="fAv"><option value="">Todo antivírus</option></select>
+        <select id="ord">
+          <option value="sev">Ordenar por severidade</option>
+          <option value="host">Ordenar por hostname</option>
+          <option value="user">Ordenar por usuário</option>
+          <option value="data">Ordenar por data da coleta</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn ghost sm" id="expMaq">Exportar CSV</button>
+      </div>
+      <div class="plates" id="plates"></div>
+      <div class="empty hide" id="noMaq"><b>Nenhum equipamento com esses filtros</b>Limpe a busca ou desmarque os filtros.</div>
+    </div>
+
+    <!-- ----------------------------------------------------------- alertas -->
+    <div id="vAlertas" class="hide">
+      <div class="bar">
+        <input class="search" id="qa" placeholder="filtrar pendências…">
+        <select id="fSev">
+          <option value="">Toda severidade</option>
+          <option value="ALTA">Alta</option>
+          <option value="MEDIA">Média</option>
+          <option value="BAIXA">Baixa</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn ghost sm" id="expAle">Exportar CSV</button>
+      </div>
+      <div class="tbl-wrap">
+        <table><thead><tr>
+          <th>Severidade</th><th>Tipo</th><th>Equipamento</th><th>Usuário</th><th>Detalhe</th>
+        </tr></thead><tbody id="tbAle"></tbody></table>
+      </div>
+      <div class="empty hide" id="noAle"><b>Nenhuma pendência</b>Todos os equipamentos coletados estão conformes nas regras verificadas.</div>
+    </div>
+
+    <!-- ---------------------------------------------------------- software -->
+    <div id="vSoftware" class="hide">
+      <div class="bar">
+        <input class="search" id="qs" placeholder="filtrar programa…">
+        <span class="spacer"></span>
+        <button class="btn ghost sm" id="expSw">Exportar CSV</button>
+      </div>
+      <div class="tbl-wrap">
+        <table><thead><tr>
+          <th>Programa</th><th style="width:110px">Instalações</th><th>Versões</th>
+        </tr></thead><tbody id="tbSw"></tbody></table>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span id="fLidos"></span>
+      <span id="fRange"></span>
+      <span id="fRegras"></span>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-hd">
+    <div>
+      <div class="host" id="dHost">—</div>
+      <div class="serial" id="dSerial">—</div>
+    </div>
+    <button id="dClose">Fechar</button>
+  </div>
+  <div class="drawer-bd" id="dBody"></div>
+</aside>
+
+<script type="application/json" id="dadosEmbutidos">
+/*__DADOS_INICIO__*/
+{"geradoEm":null,"origem":null,"arquivos":[],"config":null,"itens":[]}
+/*__DADOS_FIM__*/
+</script>
+
+<script>
+'use strict';
+
+/* ------------------------------------------------------------- utilitários */
+// O ConvertTo-Json do PowerShell colapsa arrays de 1 item em objeto.
+const arr = v => v == null ? [] : (Array.isArray(v) ? v : [v]);
+const txt = v => (v == null || v === '') ? '' : String(v);
+const esc = s => txt(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; };
+const ND  = v => { const t = txt(v); return (!t || /^N\/D/i.test(t)) ? null : t; };
+
+let MAQ = [], ALE = [], SW = [];
+let CONFIG = {
+  empresa: { nome: 'Inventário', equipe: 'TI', slug: 'Inventario' },
+  produto: { nome: 'Inventário de Equipamentos', subtitulo: 'Parque de equipamentos' },
+  entrega: { biblioteca: 'INVENTARIO' },
+  seguranca: { antivirusObrigatorio: '' },
+  marca: { logoDataUri: '', cores: {} }
+};
+const view = { tab:'maquinas', q:'', soAcao:false, fab:'', ing:'', av:'', ord:'sev', qa:'', sev:'', qs:'' };
+
+function termosAvObrig() {
+  const raw = (CONFIG.seguranca || {}).antivirusObrigatorio;
+  const out = [];
+  for (const v of arr(raw)) {
+    const t = txt(v).trim();
+    if (t && !out.includes(t)) out.push(t);
+  }
+  return out;
+}
+function rotuloAvObrig() {
+  return termosAvObrig().join(' / ');
+}
+function rotuloAv() {
+  const ob = rotuloAvObrig();
+  return ob ? ('sem ' + ob) : 'sem antivírus em dia';
+}
+// Espelho exato de Format-AntivirusLista em kit/Comum.ps1
+function formatarAntivirus(lista) {
+  const itens = arr(lista).filter(Boolean);
+  if (!itens.length) return 'Nenhum detectado';
+  return itens.map(av => {
+    const nome = txt(av.Produto).trim() || '(sem nome)';
+    let estado = av.Ativo === true ? 'ativo' : (av.Ativo === false ? 'inativo' : 'estado N/D');
+    if (av.Atualizado === false) estado += ', desatualizado';
+    return nome + ' (' + estado + ')';
+  }).join('; ');
+}
+function aplicarMarca(cfg) {
+  if (!cfg || typeof cfg !== 'object') return;
+  CONFIG = {
+    empresa: Object.assign({}, CONFIG.empresa, cfg.empresa || {}),
+    produto: Object.assign({}, CONFIG.produto, cfg.produto || {}),
+    entrega: Object.assign({}, CONFIG.entrega, cfg.entrega || {}),
+    seguranca: Object.assign({}, CONFIG.seguranca, cfg.seguranca || {}),
+    marca: Object.assign({}, CONFIG.marca, cfg.marca || {})
+  };
+
+  const c = (CONFIG.marca && CONFIG.marca.cores) || {};
+  if (document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
+    const mapa = {
+      '--primaria': c.primaria,
+      '--secundaria': c.secundaria,
+      '--destaque': c.destaque,
+      '--sucesso': c.sucesso,
+      '--alerta-alta': c.alertaAlta,
+      '--tint': c.fundoClaro
+    };
+    for (const k of Object.keys(mapa)) {
+      if (txt(mapa[k]).trim()) document.documentElement.style.setProperty(k, txt(mapa[k]).trim());
+    }
+  }
+
+  const titulo = txt(CONFIG.produto.nome) || 'Inventário de Equipamentos';
+  const equipe = txt(CONFIG.empresa.equipe) || txt(CONFIG.empresa.nome) || 'TI';
+  document.title = titulo + ' — ' + equipe;
+  document.getElementById('hdrEyebrow').textContent = equipe + ' · ' + titulo;
+  document.getElementById('hdrTitle').textContent = txt(CONFIG.produto.subtitulo) || 'Parque de equipamentos';
+  document.getElementById('kSemAvLbl').textContent = rotuloAv();
+  document.getElementById('lblBib').textContent = txt(CONFIG.entrega.biblioteca) || 'INVENTARIO';
+
+  const slot = document.getElementById('logoSlot');
+  const uri = txt(CONFIG.marca.logoDataUri);
+  if (uri && /^data:image\//i.test(uri)) {
+    slot.innerHTML = '<img class="logo" alt="' + esc(txt(CONFIG.empresa.nome) || 'Logo') + '" src="' + esc(uri) + '">';
+  } else {
+    slot.innerHTML = '<div class="logo-txt" id="logoTxt">' + esc(txt(CONFIG.empresa.nome) || 'INVENTÁRIO') + '</div>';
+  }
+}
+
+/* ---------------------------------------------------- regras de pendência */
+const PESO = { ALTA:0, MEDIA:1, BAIXA:2, OK:3 };
+let REGRAS = null;
+
+function validarRegras(r) {
+  if (!r || !Array.isArray(r.regras) || !r.regras.length) throw new Error('lista de regras vazia');
+  for (const x of r.regras) {
+    if (!arr(r.operadores).includes(x.op)) throw new Error(`regra ${x.id}: operador desconhecido "${x.op}"`);
+    if (!r.campos || !(x.campo in r.campos)) throw new Error(`regra ${x.id}: campo desconhecido "${x.campo}"`);
+    if (!(x.sev in PESO) || x.sev === 'OK') throw new Error(`regra ${x.id}: severidade desconhecida "${x.sev}"`);
+  }
+  return r;
+}
+const semRegras = () => msg('Este arquivo não tem as regras de pendência embutidas, então nenhuma máquina pode ser avaliada. '
+  + 'Dashboard_Inventario.html é só o modelo: abra o painel gerado pelo <code>ATUALIZAR_Painel.bat</code>.', true);
+
+const ehND   = v => v == null || (typeof v === 'string' && (v.trim() === '' || /^N\/D/i.test(v.trim())));
+const numero = v => { if (ehND(v) || typeof v === 'boolean') return null;
+                      const n = Number(String(v).trim().replace(',', '.')); return isNaN(n) ? null : n; };
+const norm   = v => String(v).trim().toUpperCase();
+
+// Espelho exato de Test-AntivirusOk em kit/Comum.ps1
+function antivirusOk(j) {
+  const sg = j.Seguranca || {};
+  const termos = termosAvObrig().map(t => t.toUpperCase());
+  const temPropAv = Object.prototype.hasOwnProperty.call(sg, 'Antivirus');
+  const temPropAg = Object.prototype.hasOwnProperty.call(sg, 'AgentesEndpoint');
+  const temPropSw = Boolean(j.Software && Object.prototype.hasOwnProperty.call(j.Software, 'Lista'));
+
+  if (termos.length) {
+    for (const termo of termos) {
+      if (temPropAv && sg.Antivirus != null && typeof sg.Antivirus !== 'string') {
+        for (const av of arr(sg.Antivirus)) {
+          if (av && txt(av.Produto).toUpperCase().includes(termo)) return true;
+        }
+      }
+      if (temPropAg && sg.AgentesEndpoint != null) {
+        for (const ag of arr(sg.AgentesEndpoint)) {
+          if (ag && txt(ag).toUpperCase().includes(termo)) return true;
+        }
+      }
+      if (temPropSw && j.Software.Lista != null) {
+        for (const sw of arr(j.Software.Lista)) {
+          if (sw && txt(sw.Nome).toUpperCase().includes(termo)) return true;
+        }
+      }
+    }
+    if (!temPropAv && !temPropAg && !temPropSw) return null;
+    return false;
+  }
+
+  if (!temPropAv || sg.Antivirus == null) return null;
+  if (typeof sg.Antivirus === 'string') return ehND(sg.Antivirus) ? null : false;
+  const lista = arr(sg.Antivirus).filter(Boolean);
+  if (!lista.length) return false;
+  return lista.some(av => av.Ativo === true && av.Atualizado === true);
+}
+
+// campos derivados: unico codigo duplicado com o consolidador (Get-CamposRegra)
+function camposRegra(j) {
+  const sg = j.Seguranca || {}, hw = j.Hardware || {}, bat = hw.Bateria || {};
+  const volC = arr(hw.Volumes).find(v => v && norm(txt(v.Letra)) === 'C:') || {};
+  const blC  = typeof sg.BitLocker === 'string' ? null
+             : (arr(sg.BitLocker).find(b => b && norm(txt(b.Volume)) === 'C:') || {}).Protecao;
+  const usr  = txt((j.Identidade || {}).UsuarioProvavel).trim();
+  return {
+    antivirusOk:     antivirusOk(j),
+    bitlockerC:      blC == null ? null : blC,
+    discoSaude:      (arr(hw.Discos)[0] || {}).Saude,
+    diasPatch:       (j.Atualizacoes || {}).DiasSemPatch,
+    livrePctC:       volC.LivrePct,
+    bateriaPct:      bat.Presente === true ? bat.SaudePct : null,
+    ramGB:           hw.MemoriaTotalGB,
+    ativacao:        (j.SistemaOperacional || {}).Ativacao,
+    usuario:         usr || 'NAO IDENTIFICADO',
+    oneDrivePessoal: (j.Identidade || {}).OneDrivePessoal,
+    uptimeDias:      (j.Usuario || {}).UptimeDias,
+    tpm:             typeof sg.TPMPresente === 'boolean' ? sg.TPMPresente : null
+  };
+}
+
+function testarRegra(r, v) {
+  if (ehND(v)) return false;
+  switch (r.op) {
+    case 'maior':     { const n = numero(v); return n != null && n > Number(r.valor); }
+    case 'menor':     { const n = numero(v); return n != null && n < Number(r.valor); }
+    case 'igual':     return typeof r.valor === 'boolean' ? v === r.valor : norm(v) === norm(r.valor);
+    case 'diferente': return norm(v) !== norm(r.valor);
+    case 'em':        return arr(r.valor).map(norm).includes(norm(v));
+    case 'contem':    return String(v).toUpperCase().includes(String(r.valor).toUpperCase());
+  }
+  throw new Error('operador não tratado: ' + r.op);
+}
+
+function avaliar(m, j) {
+  const c = camposRegra(j);
+  const ob = rotuloAvObrig();
+  return REGRAS.regras.filter(r => testarRegra(r, c[r.campo])).map(r => ({
+    id: r.id, campo: r.campo, sev: r.sev, tipo: r.tipo,
+    det: (r.id === 'sem-antivirus' && ob)
+      ? ('Antivírus/EDR obrigatório não encontrado: ' + ob)
+      : String(r.msg).split('{valor}').join(txt(c[r.campo])),
+    host: m.host, serial: m.serial, user: m.user }));
+}
+const alertaEm = (m, campo) => m.alertas.some(a => a.campo === campo);
+
+/* --------------------------------------------------------------- ingestão */
+function ler(j, nomeArq) {
+  const eq = j.Equipamento || {}, id = j.Identidade || {}, so = j.SistemaOperacional || {};
+  const hw = j.Hardware || {}, rd = j.Rede || {}, sg = j.Seguranca || {}, at = j.Atualizacoes || {};
+  const ing = rd.IngressoEntra || {};
+
+  const vols = arr(hw.Volumes), volC = vols.find(v => /^C:/i.test(txt(v.Letra))) || vols[0] || {};
+  const disco1 = arr(hw.Discos)[0] || {};
+  const bat = hw.Bateria || {};
+  const avOkVal = antivirusOk(j);
+
+  const m = {
+    arquivo:    nomeArq,
+    host:       txt(eq.Hostname) || '(sem nome)',
+    serial:     txt(eq.NumeroSerie),
+    fab:        txt(eq.Fabricante),
+    modelo:     txt(eq.Modelo),
+    tipo:       txt(eq.TipoChassi),
+    patrim:     txt(eq.PatrimonioBIOS).trim(),
+    user:       txt(id.UsuarioProvavel),
+    nome:       txt(id.NomeProvavel),
+    origemId:   txt(id.OrigemIdentidade),
+    loginWin:   txt((j.Usuario || {}).UsuarioLogado),
+    odPessoal:  txt(id.OneDrivePessoal),
+    so:         txt(so.Nome),
+    soVer:      txt(so.Versao),
+    build:      txt(so.Build),
+    ativacao:   txt(so.Ativacao),
+    instalado:  txt(so.DataInstalacao),
+    cpu:        txt(hw.CPU),
+    ram:        num(hw.MemoriaTotalGB),
+    slots:      txt(hw.MemoriaSlotsUsados) + '/' + txt(hw.MemoriaSlots),
+    gpu:        txt(hw.GPU),
+    discoMod:   txt(disco1.Modelo),
+    discoGB:    num(disco1.TamanhoGB),
+    discoTipo:  txt(disco1.Tipo),
+    discoSaude: ND(disco1.Saude),
+    totalGB:    num(volC.TotalGB),
+    livreGB:    num(volC.LivreGB),
+    livrePct:   num(volC.LivrePct),
+    volumes:    vols,
+    bateria:    bat.Presente ? num(bat.SaudePct) : null,
+    carga:      num(bat.CargaAtualPct),
+    monitores:  arr(hw.Monitores),
+    dominio:    txt(rd.Dominio),
+    ingresso:   txt(ing.TipoIngresso),
+    tenant:     txt(ing.Tenant),
+    devId:      txt(ing.DeviceId),
+    ips:        arr(rd.Adaptadores).map(a => txt(a.IPs)).filter(Boolean).join(' | '),
+    macs:       arr(rd.Adaptadores).map(a => txt(a.MAC)).filter(Boolean).join(' | '),
+    avOk:       avOkVal,
+    agentes:    arr(sg.AgentesEndpoint),
+    antivirus:  arr(sg.Antivirus),
+    blC:        camposRegra(j).bitlockerC,
+    tpm:        (sg.TPMPresente === true || sg.TPMPresente === false) ? sg.TPMPresente : null,
+    secureBoot: txt(sg.SecureBoot),
+    admins:     arr(sg.AdminsLocais),
+    patch:      txt(at.UltimoPatch),
+    patchData:  txt(at.UltimoPatchData),
+    diasPatch:  num(at.DiasSemPatch),
+    reboot:     at.RebootPendente === true,
+    uptime:     num((j.Usuario || {}).UptimeDias),
+    swTotal:    num((j.Software || {}).Total) || 0,
+    sw:         arr((j.Software || {}).Lista),
+    coleta:     txt(j.ColetaData),
+    versao:     txt(j.ColetaVersao),
+    admin:      j.ColetaAdmin === true
+  };
+  m.alertas = avaliar(m, j);
+  m.sev = m.alertas.length ? m.alertas.map(x => PESO[x.sev]).sort()[0] : 3;
+  m.sevNome = ['ALTA','MEDIA','BAIXA','OK'][m.sev];
+  return m;
+}
+
+function consolidar() {
+  const porChave = new Map();
+  for (const m of MAQ) {
+    const k = (m.serial || m.host).toUpperCase();
+    const ant = porChave.get(k);
+    if (!ant || (m.coleta > ant.coleta)) porChave.set(k, m);
+  }
+  MAQ = [...porChave.values()];
+
+  ALE = MAQ.flatMap(m => m.alertas);
+
+  const agg = new Map();
+  for (const m of MAQ) for (const s of m.sw) {
+    const n = txt(s.Nome); if (!n) continue;
+    if (!agg.has(n)) agg.set(n, { nome:n, maqs:new Map(), vers:new Set() });
+    const g = agg.get(n), v = txt(s.Versao);
+    g.maqs.set((m.serial || m.host).toUpperCase(), { m, ver:v });
+    if (v) g.vers.add(v);
+  }
+  SW = [...agg.values()]
+        .map(g => {
+          const maqs = [...g.maqs.values()].sort((a,b) => a.m.host.localeCompare(b.m.host));
+          return { nome:g.nome, qtd:maqs.length, maqs,
+                   vers:[...g.vers].sort().join(', '), hosts:maqs.map(x => x.m.host).join(', ') };
+        })
+        .sort((a,b) => b.qtd - a.qtd || a.nome.localeCompare(b.nome));
+}
+
+/* -------------------------------------------------------------- carregamento */
+async function carregar(files) {
+  if (!REGRAS) return semRegras();
+  const jsons = [...files].filter(f => /\.json$/i.test(f.name) && /^INV_/i.test(f.name));
+  const outros = [...files].filter(f => /\.json$/i.test(f.name) && !/^INV_/i.test(f.name));
+  const alvo = jsons.length ? jsons : outros;
+
+  if (!alvo.length) {
+    return msg('Nenhum arquivo <code>INV_*.json</code> encontrado na seleção.', true);
+  }
+
+  const novos = [], falhas = [];
+  for (const f of alvo) {
+    try {
+      const j = JSON.parse(await f.text());
+      if (!j.Equipamento) throw new Error('estrutura inesperada');
+      novos.push(ler(j, f.name));
+    } catch (e) { falhas.push(f.name + ' — ' + e.message); }
+  }
+
+  MAQ = MAQ.concat(novos);
+  consolidar();
+
+  let s = novos.length + ' de ' + alvo.length + ' arquivo(s) lido(s). '
+        + MAQ.length + ' equipamento(s) no painel.';
+  if (falhas.length) s += ' <span class="bad">' + falhas.length + ' com falha: ' + esc(falhas.join(' · ')) + '</span>';
+  msg(s, false);
+
+  if (MAQ.length) { document.getElementById('app').classList.remove('hide'); render(); }
+}
+
+function msg(html, bad) {
+  const el = document.getElementById('loadMsg');
+  el.classList.remove('hide');
+  el.innerHTML = bad ? '<span class="bad">' + html + '</span>' : html;
+}
+
+/* ---------------------------------------------------------------- renderizar */
+function filtrarMaq() {
+  const q = view.q.toLowerCase();
+  return MAQ.filter(m => {
+    if (view.soAcao && !m.alertas.length) return false;
+    if (view.fab && m.fab !== view.fab) return false;
+    if (view.ing && m.ingresso !== view.ing) return false;
+    if (view.av) {
+      if (view.av === '(nenhum detectado)') {
+        if (m.antivirus.length > 0) return false;
+      } else if (!m.antivirus.some(a => txt(a.Produto).trim() === view.av)) {
+        return false;
+      }
+    }
+    if (!q) return true;
+    return [m.host, m.serial, m.modelo, m.fab, m.user, m.nome, m.devId, m.patrim,
+            m.antivirus.map(a => txt(a.Produto)).join(' '), m.agentes.join(' ')]
+             .join(' ').toLowerCase().includes(q);
+  }).sort((a,b) => {
+    if (view.ord === 'host') return a.host.localeCompare(b.host);
+    if (view.ord === 'user') return (a.user || 'zzz').localeCompare(b.user || 'zzz');
+    if (view.ord === 'data') return (b.coleta || '').localeCompare(a.coleta || '');
+    return a.sev - b.sev || b.alertas.length - a.alertas.length || a.host.localeCompare(b.host);
+  });
+}
+
+function render() {
+  const comAcao = MAQ.filter(m => m.alertas.length).length;
+  document.getElementById('kTotal').textContent = MAQ.length;
+  document.getElementById('kAcao').textContent  = comAcao;
+  document.getElementById('kSemAv').textContent = MAQ.filter(m => alertaEm(m, 'antivirusOk')).length;
+  document.getElementById('kSemAvLbl').textContent = rotuloAv();
+  document.getElementById('kSemId').textContent = MAQ.filter(m => alertaEm(m, 'usuario')).length;
+  document.getElementById('fRegras').textContent = 'Regras v' + txt(REGRAS.versao) + ': '
+    + REGRAS.regras.map(r => (r.id === 'sem-antivirus' && rotuloAvObrig()) ? rotuloAv() : (txt(r.rotulo) || r.id)).join(' · ');
+  document.getElementById('cMaq').textContent = MAQ.length;
+  document.getElementById('cAle').textContent = ALE.length;
+  document.getElementById('cSw').textContent  = SW.length;
+
+  encherSelect('fFab', [...new Set(MAQ.map(m => m.fab).filter(Boolean))].sort(), view.fab);
+  encherSelect('fIng', [...new Set(MAQ.map(m => m.ingresso).filter(Boolean))].sort(), view.ing);
+  const avSet = new Set();
+  let temSemAv = false;
+  for (const m of MAQ) {
+    if (!m.antivirus.length) temSemAv = true;
+    for (const a of m.antivirus) {
+      const p = txt(a.Produto).trim();
+      if (p) avSet.add(p);
+    }
+  }
+  const avOps = [...avSet].sort();
+  if (temSemAv) avOps.push('(nenhum detectado)');
+  encherSelect('fAv', avOps, view.av);
+
+  const datas = MAQ.map(m => m.coleta).filter(Boolean).sort();
+  document.getElementById('fLidos').textContent = MAQ.length + ' equipamento(s) · ' + ALE.length + ' pendência(s)';
+  document.getElementById('fRange').textContent = datas.length
+    ? 'coletas de ' + datas[0].slice(0,10) + ' a ' + datas[datas.length-1].slice(0,10) : '';
+
+  renderPlates(); renderAlertas(); renderSoftware();
+}
+
+function encherSelect(id, vals, sel) {
+  const el = document.getElementById(id), base = el.options[0].textContent;
+  el.innerHTML = '<option value="">' + base + '</option>' +
+    vals.map(v => '<option' + (v === sel ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
+}
+
+function renderPlates() {
+  const lista = filtrarMaq(), box = document.getElementById('plates');
+  document.getElementById('noMaq').classList.toggle('hide', lista.length > 0);
+
+  box.innerHTML = lista.map((m, i) => {
+    const cls  = m.alertas.length ? 'sev-' + m.sevNome.toLowerCase() : '';
+    const pct  = m.livrePct;
+    const mcls = pct == null ? '' : (pct < 15 ? 'bad' : pct < 25 ? 'warn' : '');
+
+    let disco;
+    if (pct == null) {
+      disco = '<span class="meter-txt">nao lido</span>';
+    } else {
+      disco = `<span class="meter ${mcls}"><i style="width:${Math.max(2, 100 - pct)}%"></i></span>`
+            + `<span class="meter-txt">${m.livreGB} GB livres · ${pct}%</span>`;
+    }
+
+    let flags;
+    if (m.alertas.length) {
+      const tipos = [...new Set(m.alertas.map(a => a.sev + '|' + a.tipo))].slice(0, 3);
+      flags = tipos.map(s => {
+        const p = s.split('|');
+        return `<span class="flag ${p[0].toLowerCase()}">${esc(p[1])}</span>`;
+      }).join('');
+      if (m.alertas.length > 3) {
+        flags += `<span class="flag baixa">+${m.alertas.length - 3}</span>`;
+      }
+    } else {
+      flags = '<span class="flag ok">conforme</span>';
+    }
+
+    const equip = esc([m.fab, m.modelo].filter(Boolean).join(' ') || '—');
+    const quem  = (m.user && !/nao identificado/i.test(m.user))
+                    ? esc(m.user)
+                    : '<span class="none">nao identificado</span>';
+
+    return `<button class="plate ${cls}" data-i="${i}">
+      <span class="stripe"></span>
+      <span class="plate-body">
+        <span class="cell-id">
+          <span class="host">${esc(m.host)}</span>
+          <span class="serial">${esc(m.serial || 'serie nao lida')}</span>
+        </span>
+        <span><span class="lbl">Equipamento</span><span class="model">${equip}</span></span>
+        <span><span class="lbl">Usuario</span><span class="who">${quem}</span></span>
+        <span class="disk"><span class="lbl">Disco C:</span>${disco}</span>
+        <span class="flags">${flags}</span>
+      </span>
+    </button>`;
+  }).join('');
+
+  [...box.querySelectorAll('.plate')].forEach(b =>
+    b.addEventListener('click', () => abrir(lista[+b.dataset.i])));
+}
+
+function renderAlertas() {
+  const q = view.qa.toLowerCase();
+  const lista = ALE.filter(a => (!view.sev || a.sev === view.sev)
+      && (!q || [a.host, a.user, a.tipo, a.det].join(' ').toLowerCase().includes(q)))
+    .sort((a,b) => PESO[a.sev] - PESO[b.sev] || a.host.localeCompare(b.host));
+
+  document.getElementById('noAle').classList.toggle('hide', lista.length > 0);
+  document.getElementById('tbAle').innerHTML = lista.map(a =>
+    '<tr><td><span class="sev ' + a.sev + '">' + a.sev + '</span></td>'
+    + '<td>' + esc(a.tipo) + '</td>'
+    + '<td class="m">' + esc(a.host) + '<br><span style="color:var(--ink-3)">' + esc(a.serial) + '</span></td>'
+    + '<td>' + esc(a.user || '—') + '</td>'
+    + '<td>' + esc(a.det) + '</td></tr>').join('');
+}
+
+function renderSoftware() {
+  const q = view.qs.toLowerCase();
+  const lista = SW.filter(s => !q || s.nome.toLowerCase().includes(q));
+  const tb = document.getElementById('tbSw');
+  tb.innerHTML = lista.map((s, i) =>
+    '<tr class="clic" tabindex="0" data-i="' + i + '" title="Ver os equipamentos com este programa">'
+    + '<td>' + esc(s.nome) + '</td>'
+    + '<td class="num">' + s.qtd + '</td>'
+    + '<td class="m">' + esc(s.vers) + '</td></tr>').join('');
+  [...tb.querySelectorAll('tr.clic')].forEach(tr => {
+    const ir = () => abrirSoftware(lista[+tr.dataset.i]);
+    tr.addEventListener('click', ir);
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter') ir(); });
+  });
+}
+
+function abrirSoftware(s) {
+  document.getElementById('dHost').textContent   = s.nome;
+  const nVers = s.vers ? s.vers.split(', ').length : 0;
+  document.getElementById('dSerial').textContent = s.qtd + ' equipamento(s)'
+    + (nVers ? ' · ' + nVers + (nVers > 1 ? ' versões' : ' versão') : '');
+
+  const body = document.getElementById('dBody');
+  body.innerHTML = '<div class="sect"><h3>Equipamentos com o programa (' + s.qtd + ')</h3>'
+    + '<table><thead><tr><th>Equipamento</th><th>Usuário</th><th>Versão</th></tr></thead><tbody>'
+    + s.maqs.map((x, i) =>
+        '<tr class="clic" tabindex="0" data-i="' + i + '" title="Abrir a ficha do equipamento">'
+        + '<td class="m">' + esc(x.m.host) + '<br><span style="color:var(--ink-3)">' + esc(x.m.serial || 'série não lida') + '</span></td>'
+        + '<td>' + (x.m.user && !/nao identificado/i.test(x.m.user) ? esc(x.m.user)
+                    : '<span style="color:var(--alerta-alta);font-family:var(--mono);font-size:11px">nao identificado</span>') + '</td>'
+        + '<td class="m">' + esc(x.ver || '—') + '</td></tr>').join('')
+    + '</tbody></table></div>';
+  [...body.querySelectorAll('tr.clic')].forEach(tr => {
+    const ir = () => abrir(s.maqs[+tr.dataset.i].m, s);
+    tr.addEventListener('click', ir);
+    tr.addEventListener('keydown', e => { if (e.key === 'Enter') ir(); });
+  });
+
+  body.scrollTop = 0;
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer').setAttribute('aria-hidden','false');
+  document.getElementById('scrim').classList.add('open');
+}
+
+/* ------------------------------------------------------------------- painel */
+function abrir(m, voltarSw) {
+  document.getElementById('dHost').textContent   = m.host;
+  document.getElementById('dSerial').textContent = m.serial || 'série não lida';
+
+  const kv = (o) => '<dl class="kv">' + Object.entries(o)
+    .filter(([, v]) => v !== null && v !== undefined && v !== '')
+    .map(([k, v]) => {
+      const bad = typeof v === 'object' && v.bad;
+      const val = typeof v === 'object' ? v.v : v;
+      const mo  = typeof v === 'object' && v.mono;
+      return '<dt>' + esc(k) + '</dt><dd class="' + (mo ? 'm ' : '') + (bad ? 'bad' : '') + '">' + esc(val) + '</dd>';
+    }).join('') + '</dl>';
+
+  const sect = (t, inner) => '<div class="sect"><h3>' + t + '</h3>' + inner + '</div>';
+
+  let h = '';
+
+  if (m.alertas.length) {
+    h += sect('Pendências (' + m.alertas.length + ')',
+      m.alertas.sort((a,b) => PESO[a.sev] - PESO[b.sev]).map(a =>
+        '<div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:6px">'
+        + '<span class="sev ' + a.sev + '">' + a.sev + '</span>'
+        + '<span style="font-size:12.5px"><b>' + esc(a.tipo) + '</b> — ' + esc(a.det) + '</span></div>').join(''));
+  } else {
+    h += sect('Situação', '<span class="flag ok">conforme em todas as regras verificadas</span>');
+  }
+
+  h += sect('Identificação', kv({
+    'Hostname': { v:m.host, mono:1 }, 'Número de série': { v:m.serial, mono:1 },
+    'Fabricante': m.fab, 'Modelo': m.modelo, 'Tipo': m.tipo,
+    'Patrimônio (BIOS)': m.patrim, 'Arquivo': { v:m.arquivo, mono:1 }
+  }));
+
+  h += sect('Usuário', kv({
+    'Usuário provável': { v:m.user || 'não identificado', bad:alertaEm(m, 'usuario') },
+    'Nome': m.nome, 'Origem do dado': m.origemId,
+    'Login do Windows': { v:m.loginWin, mono:1 },
+    'OneDrive pessoal': { v:m.odPessoal, bad:alertaEm(m, 'oneDrivePessoal') }
+  }));
+
+  h += sect('Sistema', kv({
+    'Sistema operacional': m.so, 'Versão': m.soVer, 'Build': { v:m.build, mono:1 },
+    'Instalado em': m.instalado,
+    'Ativação': { v:m.ativacao, bad:alertaEm(m, 'ativacao') },
+    'Último patch': m.patch ? m.patch + ' (' + m.patchData + ')' : '',
+    'Dias sem patch': { v:m.diasPatch, bad:alertaEm(m, 'diasPatch') },
+    'Reboot pendente': m.reboot ? 'Sim' : 'Não',
+    'Uptime (dias)': { v:m.uptime, bad:alertaEm(m, 'uptimeDias') }
+  }));
+
+  h += sect('Hardware', kv({
+    'CPU': m.cpu,
+    'Memória': (m.ram != null ? m.ram + ' GB' : '') + (m.slots !== '/' ? ' · ' + m.slots + ' slots' : ''),
+    'GPU': m.gpu,
+    'Disco': [m.discoMod, m.discoGB ? m.discoGB + ' GB' : '', m.discoTipo].filter(Boolean).join(' · '),
+    'Saúde do disco': { v:m.discoSaude, bad:alertaEm(m, 'discoSaude') },
+    'Bateria': m.bateria != null ? m.bateria + '% de saúde' + (m.carga != null ? ' · carga ' + m.carga + '%' : '') : '',
+    'Monitores': m.monitores.join(' | ')
+  }) + (m.volumes.length > 1
+      ? '<div style="margin-top:9px">' + m.volumes.map(v =>
+          '<div style="font-family:var(--mono);font-size:11px;color:var(--ink-2)">'
+          + esc(v.Letra) + ' — ' + esc(v.LivreGB) + ' GB livres de ' + esc(v.TotalGB) + ' GB'
+          + (v.Duplicata ? ' <span style="color:var(--destaque)">[duplicata]</span>' : '') + '</div>').join('')
+        + '</div>' : ''));
+
+  h += sect('Rede e gestão', kv({
+    'Tipo de ingresso': m.ingresso,
+    'Tenant': m.tenant, 'Device ID (Entra)': { v:m.devId, mono:1 },
+    'Domínio': m.dominio, 'IPs': { v:m.ips, mono:1 }, 'MACs': { v:m.macs, mono:1 }
+  }));
+
+  const obAv = rotuloAvObrig();
+  const avLabel = obAv ? ('Validação (' + obAv + ')') : 'Antivírus em dia';
+  const avTxt = obAv
+    ? (m.avOk === null ? 'não lido' : (m.avOk ? 'Instalado' : 'NÃO INSTALADO'))
+    : (m.avOk === null ? 'não lido' : (m.avOk ? 'Sim' : 'PENDENTE'));
+  h += sect('Segurança', kv({
+    'Antivírus instalados': formatarAntivirus(m.antivirus),
+    [avLabel]: { v:avTxt, bad:alertaEm(m, 'antivirusOk') },
+    'Agentes de endpoint': m.agentes.join(' · '),
+    'BitLocker C:': { v:ehND(m.blC) ? 'não lido (coleta sem elevação)' : (norm(m.blC) === 'ON' ? 'Protegido' : m.blC),
+                      bad:alertaEm(m, 'bitlockerC') },
+    'TPM': m.tpm === null ? 'não lido' : (m.tpm ? 'Presente' : 'Ausente'),
+    'Secure Boot': ND(m.secureBoot) || 'não lido',
+    'Administradores locais': m.admins.join('; ')
+  }));
+
+  h += sect('Software (' + m.swTotal + ')',
+    '<div class="swlist">' + m.sw.map(s =>
+      '<div><span>' + esc(txt(s.Nome)) + '</span><span>' + esc(txt(s.Versao)) + '</span></div>').join('') + '</div>');
+
+  h += sect('Coleta', kv({
+    'Data': m.coleta, 'Versão do coletor': { v:m.versao, mono:1 },
+    'Executada como administrador': m.admin ? 'Sim' : 'Não — alguns campos não foram lidos'
+  }));
+
+  const body = document.getElementById('dBody');
+  body.innerHTML = (voltarSw ? '<button class="voltar" id="dVoltar">← ' + esc(voltarSw.nome) + '</button>' : '') + h;
+  if (voltarSw) document.getElementById('dVoltar').addEventListener('click', () => abrirSoftware(voltarSw));
+  body.scrollTop = 0;
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer').setAttribute('aria-hidden','false');
+  document.getElementById('scrim').classList.add('open');
+}
+
+function fechar() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer').setAttribute('aria-hidden','true');
+  document.getElementById('scrim').classList.remove('open');
+}
+
+/* --------------------------------------------------------------------- CSV */
+function csv(nome, cols, rows) {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"';
+  const t = '\uFEFF' + [cols.map(q).join(';')].concat(rows.map(r => r.map(q).join(';'))).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], { type:'text/csv;charset=utf-8' }));
+  a.download = nome; a.click(); URL.revokeObjectURL(a.href);
+}
+function slugExport() {
+  return txt((CONFIG.empresa || {}).slug).replace(/[^A-Za-z0-9_-]/g, '') || 'Inventario';
+}
+
+/* ------------------------------------------------------------------ eventos */
+const on = (id, ev, fn) => document.getElementById(id).addEventListener(ev, fn);
+
+on('bPasta','click', () => document.getElementById('fPasta').click());
+on('bArq','click',   () => document.getElementById('fArq').click());
+on('fPasta','change', e => carregar(e.target.files));
+on('fArq','change',   e => carregar(e.target.files));
+
+const drop = document.getElementById('drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.add('hot');
+}));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.remove('hot');
+}));
+drop.addEventListener('drop', e => { if (e.dataTransfer.files.length) carregar(e.dataTransfer.files); });
+
+[...document.querySelectorAll('.tab')].forEach(t => t.addEventListener('click', () => {
+  [...document.querySelectorAll('.tab')].forEach(x => x.setAttribute('aria-selected', x === t));
+  view.tab = t.dataset.v;
+  document.getElementById('vMaquinas').classList.toggle('hide', view.tab !== 'maquinas');
+  document.getElementById('vAlertas').classList.toggle('hide',  view.tab !== 'alertas');
+  document.getElementById('vSoftware').classList.toggle('hide', view.tab !== 'software');
+}));
+
+on('q','input',   e => { view.q = e.target.value; renderPlates(); });
+on('fFab','change',e => { view.fab = e.target.value; renderPlates(); });
+on('fIng','change',e => { view.ing = e.target.value; renderPlates(); });
+on('fAv','change', e => { view.av  = e.target.value; renderPlates(); });
+on('ord','change', e => { view.ord = e.target.value; renderPlates(); });
+on('fAcao','click', e => {
+  view.soAcao = !view.soAcao;
+  e.currentTarget.setAttribute('aria-pressed', view.soAcao);
+  renderPlates();
+});
+on('qa','input',   e => { view.qa = e.target.value; renderAlertas(); });
+on('fSev','change',e => { view.sev = e.target.value; renderAlertas(); });
+on('qs','input',   e => { view.qs = e.target.value; renderSoftware(); });
+
+on('dClose','click', fechar);
+on('scrim','click',  fechar);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+
+on('expMaq','click', () => {
+  const obAv = rotuloAvObrig();
+  const colAv = obAv ? ('AV (' + obAv + ')') : 'Antivirus OK';
+  csv('Parque_' + slugExport() + '.csv',
+    ['Hostname','Serie','Fabricante','Modelo','Patrimonio','Usuario','Nome','SO','Versao','Build',
+     'Ativacao','CPU','RAM GB','Disco GB','Tipo Disco','Saude Disco','C: Livre GB','C: Livre %',
+     'Bateria %','Antivirus Instalados','Antivirus Ativos',colAv,'Agentes Endpoint','BitLocker C:','TPM','Tipo Ingresso','Device ID','Tenant',
+     'Ultimo Patch','Dias sem Patch','Uptime dias','Qtd Programas','OneDrive Pessoal','Severidade',
+     'Pendencias','Data Coleta','Versao Coletor'],
+    filtrarMaq().map(m => [m.host, m.serial, m.fab, m.modelo, m.patrim, m.user, m.nome, m.so, m.soVer,
+     m.build, m.ativacao, m.cpu, m.ram, m.discoGB, m.discoTipo, m.discoSaude, m.livreGB, m.livrePct,
+     m.bateria, formatarAntivirus(m.antivirus),
+     m.antivirus.filter(a => a.Ativo).map(a => txt(a.Produto)).join(' | '),
+     m.avOk === null ? 'N/D' : (m.avOk ? 'Sim' : 'NAO'),
+     m.agentes.join(' | '),
+     ehND(m.blC) ? 'nao lido' : (norm(m.blC) === 'ON' ? 'Protegido' : m.blC),
+     m.tpm === null ? 'nao lido' : (m.tpm ? 'Presente' : 'Ausente'),
+     m.ingresso, m.devId, m.tenant, m.patchData, m.diasPatch, m.uptime, m.swTotal, m.odPessoal,
+     m.sevNome, m.alertas.map(a => a.tipo + ': ' + a.det).join(' | '), m.coleta, m.versao]));
+});
+
+on('expAle','click', () => csv('Pendencias_' + slugExport() + '.csv',
+  ['Severidade','Tipo','Hostname','Serie','Usuario','Detalhe'],
+  ALE.map(a => [a.sev, a.tipo, a.host, a.serial, a.user, a.det])));
+
+on('expSw','click', () => csv('Software_' + slugExport() + '.csv',
+  ['Programa','Instalacoes','Versoes','Equipamentos'],
+  SW.map(s => [s.nome, s.qtd, s.vers, s.hosts])));
+
+/* ------------------------------------------------- inicialização automática */
+(function autoIniciar() {
+  const el = document.getElementById('dadosEmbutidos');
+  if (!el) return;
+
+  const M1 = '/*__DADOS_INICIO__*/', M2 = '/*__DADOS_FIM__*/';
+  let bruto = el.textContent || '';
+  const a = bruto.indexOf(M1), b = bruto.lastIndexOf(M2);
+  if (a >= 0 && b > a) bruto = bruto.slice(a + M1.length, b);
+  bruto = bruto.trim();
+  if (!bruto) return;
+
+  let p = null;
+  try {
+    p = JSON.parse(bruto);
+  } catch (e) {
+    msg('Nao foi possivel ler os dados embutidos neste painel: '
+        + esc(e.message)
+        + '. Gere novamente com ATUALIZAR_Painel.bat, ou carregue os arquivos manualmente abaixo.', true);
+    return;
+  }
+
+  if (p && p.config) aplicarMarca(p.config);
+
+  if (!p || !p.regras) { semRegras(); return; }
+  try { REGRAS = validarRegras(p.regras); }
+  catch (e) {
+    msg('As regras de pendência embutidas neste painel são inválidas: ' + esc(e.message)
+        + '. Gere novamente com ATUALIZAR_Painel.bat.', true);
+    return;
+  }
+
+  if (!Array.isArray(p.itens) || !p.itens.length) return;
+
+  const nomes = Array.isArray(p.arquivos) ? p.arquivos : [];
+  const lidos = [], falhas = [];
+  p.itens.forEach((j, i) => {
+    const nome = nomes[i] || ('item-' + (i + 1) + '.json');
+    try {
+      if (!j || !j.Equipamento) throw new Error('estrutura inesperada');
+      lidos.push(ler(j, nome));
+    } catch (e) { falhas.push(nome + ' — ' + e.message); }
+  });
+  if (falhas.length) msg(falhas.length + ' arquivo(s) embutido(s) não puderam ser lidos: ' + esc(falhas.join(' · ')), true);
+  if (!lidos.length) return;
+
+  MAQ = lidos;
+  consolidar();
+
+  document.getElementById('loadBox').classList.add('compact');
+  document.getElementById('app').classList.remove('hide');
+  render();
+
+  const selo = document.getElementById('selo');
+  const q = p.geradoEm ? new Date(p.geradoEm.replace(' ', 'T')) : null;
+  let dias = null;
+  if (q && !isNaN(q)) dias = Math.floor((Date.now() - q.getTime()) / 86400000);
+
+  let s = '<b>' + MAQ.length + ' equipamento(s)</b> carregados automaticamente';
+  if (p.geradoEm) s += ' · dados gerados em <span class="quando">' + esc(p.geradoEm) + '</span>';
+  if (dias != null && dias >= 7) {
+    selo.classList.add('velho');
+    s += ' · <span class="aviso">' + dias + ' dias atrás — rode ATUALIZAR_Painel.bat para atualizar</span>';
+  }
+  document.getElementById('seloTxt').innerHTML = s;
+  selo.classList.add('on');
+
+  document.getElementById('bManual').addEventListener('click', () => {
+    document.getElementById('loadBox').classList.remove('compact');
+  });
+})();
+</script>
+</body>
+</html>

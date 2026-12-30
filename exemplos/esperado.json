@@ -1,0 +1,42 @@
+{
+  "descricao": "Pendencias esperadas para os fixtures desta pasta, escritas a mao a partir dos dados de cada arquivo. NAO gerar a partir dos avaliadores: este arquivo existe para pegar o caso em que consolidador e painel erram do mesmo jeito. Chave: numero de serie; valor: ids de Regras_Pendencia.json (modo padrao: seguranca.antivirusObrigatorio vazio).",
+  "equipamentos": 22,
+  "recoletasDescartadas": 1,
+  "totalPendencias": 24,
+  "porSerie": {
+    "TESTE00001": ["bitlocker-off", "identidade"],
+    "TESTE00002": ["sem-antivirus", "ram", "identidade"],
+    "TESTE00003": [],
+    "TESTE00004": ["onedrive-pessoal"],
+    "TESTE00005": ["patch-atrasado", "uptime"],
+    "TESTE00006": ["sem-antivirus", "identidade"],
+    "TESTE00007": ["patch-atrasado", "identidade", "uptime"],
+    "TESTE00008": ["identidade"],
+    "TESTE00009": ["patch-atrasado", "ram"],
+    "TESTE00010": ["disco-livre"],
+    "SINTETICO01": [],
+    "SINTETICO02": ["disco-saude"],
+    "SINTETICO03": [],
+    "SINTETICO04": ["disco-saude"],
+    "SINTETICO05": [],
+    "SINTETICO06": ["ativacao"],
+    "SINTETICO07": [],
+    "SINTETICO08": [],
+    "SINTETICO09": ["bateria"],
+    "SINTETICO10": ["bateria"],
+    "SINTETICO11": ["tpm"],
+    "SINTETICO12": ["sem-antivirus"]
+  },
+  "notas": {
+    "TESTE00001": "coleta elevada; BitLocker com Protecao Off durante EncryptionInProgress; Defender ativo e atualizado",
+    "TESTE00002": "Defender ativo, mas Atualizado=false -> sem-antivirus",
+    "TESTE00004": "recoleta: vale a de 21/08; OneDrivePessoal com e-mail (anonimizado)",
+    "TESTE00006": "Defender ativo, mas Atualizado=false -> sem-antivirus",
+    "TESTE00007": "uptime de 613 dias: plausivel com Inicializacao Rapida, que nao zera o boot",
+    "SINTETICO05": "ativacao N/D: campo nao lido nao gera pendencia",
+    "SINTETICO08": "BitLocker Unknown: so Off/Unprotected geram pendencia",
+    "SINTETICO09": "SaudePct 65 le como Int32 no PS 5.1",
+    "SINTETICO10": "SaudePct 65.3 le como Decimal no PS 5.1",
+    "SINTETICO12": "Antivirus vazio -> sem-antivirus"
+  }
+}

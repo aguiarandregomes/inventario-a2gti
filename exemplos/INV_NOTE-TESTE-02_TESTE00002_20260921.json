@@ -1,0 +1,222 @@
+{
+  "ColetaVersao": "1.8",
+  "ColetaData": "2026-09-21 10:42:02",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-02",
+    "NumeroSerie": "TESTE00002",
+    "Fabricante": "HP",
+    "Modelo": "HP 246 G7 Notebook PC",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": "PATRIM-TESTE-02",
+    "BIOSVersao": "F.82",
+    "BIOSData": "2025-08-07"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-02\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-09-15 15:28:36",
+    "UptimeDias": 5.8,
+    "PerfisLocais": "conta.padrao; conta.teste02"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "NAO IDENTIFICADO",
+    "NomeProvavel": "",
+    "Organizacao": "",
+    "OrigemIdentidade": "nenhuma fonte respondeu",
+    "ContasOneDrive": [],
+    "ContasOffice": [],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "presente sem e-mail identificado",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 11 Home Single Language",
+    "Edicao": "CoreSingleLanguage",
+    "Versao": "25H2",
+    "Build": "10.0.26200.8894",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2026-09-15",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "CPUNucleos": 4,
+    "CPUThreads": 8,
+    "MemoriaTotalGB": 7.9,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 1,
+    "MemoriaModulos": [
+      "8GB 2400MHz A-DATA Technology"
+    ],
+    "GPU": "Intel(R) UHD Graphics 620",
+    "Discos": [
+      {
+        "Modelo": "KINGSTON SA400S37480G",
+        "TamanhoGB": 447.1,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "SCSI"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "",
+        "TotalGB": 446.2,
+        "LivreGB": 397.7,
+        "LivrePct": 89.1,
+        "Serial": "VOLT0003",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 49
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Intel(R) Dual Band Wireless-AC 3168",
+        "MAC": "00:00:00:00:00:02",
+        "IPs": "10.0.0.4; fe80::4463:ca9:f9c4:c5a2; 2804:1b1:f982:2cab:e987:ff0e:1abc:a1ca; 2804:1b1:f982:2cab:e64b:1228:8989:1c3d",
+        "Gateway": "10.0.0.1; fe80::ea45:8bff:fec1:ba70",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "",
+      "DeviceId": "",
+      "WorkplaceJoined": "NO",
+      "TipoIngresso": "Nenhum - fora de gestao"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": true,
+        "Atualizado": false,
+        "Caminho": "windowsdefender://"
+      }
+    ],
+    "KasperskyPresente": false,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5095182",
+    "UltimoPatchData": "2026-09-15",
+    "DiasSemPatch": 6,
+    "RebootPendente": false,
+    "UltimaInstalacaoWU": "2026-09-21"
+  },
+  "Software": {
+    "Total": 7,
+    "Lista": [
+      {
+        "Nome": "Adobe Acrobat (64-bit)",
+        "Versao": "26.002.21931",
+        "Fabricante": "Adobe",
+        "DataInstalacao": "2026-09-21"
+      },
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.7.15",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Copilot",
+        "Versao": "153.0.4234.32",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "153.0.8010.48",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-09-21"
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "153.0.4234.32",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "26.158.0816.0003",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WinRAR 7.23 (64-bit)",
+        "Versao": "7.23.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 26.158.0816.0003"
+      ]
+    },
+    {
+      "Categoria": "Adobe",
+      "Itens": [
+        "Adobe Acrobat (64-bit) 26.002.21931"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.7.15"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 153.0.8010.48"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 153.0.4234.32"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.23 (64-bit) 7.23.0"
+      ]
+    }
+  ]
+}

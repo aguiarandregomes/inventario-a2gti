@@ -1,0 +1,435 @@
+{
+  "ColetaVersao": "1.7",
+  "ColetaData": "2026-08-12 17:38:36",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-10",
+    "NumeroSerie": "TESTE00010",
+    "Fabricante": "LENOVO",
+    "Modelo": "82DJ",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": "PATRIM-TESTE-10",
+    "BIOSVersao": "DKCN55WW",
+    "BIOSData": "2022-05-23"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-10\\Teste01",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-08-08 20:39:35",
+    "UptimeDias": 3.9,
+    "PerfisLocais": "Teste01"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "usuario.teste01@exemplo.local",
+    "NomeProvavel": "Usuario Teste 01",
+    "Organizacao": "EMPRESA TESTE",
+    "OrigemIdentidade": "OneDrive corporativo",
+    "ContasOneDrive": [
+      {
+        "Tipo": "Business1",
+        "Email": "usuario.teste01@exemplo.local",
+        "Nome": "EMPRESA TESTE",
+        "Pasta": "C:\\Users\\Teste01\\OneDrive - EMPRESA TESTE LTDA",
+        "TenantId": "00000000-0000-0000-0000-000000000001"
+      }
+    ],
+    "ContasOffice": [
+      {
+        "Email": "usuario.teste02@exemplo.local",
+        "Nome": "Usuario Teste 02",
+        "Tipo": "ProviderId 101986951075039645254_tp_google_imap"
+      },
+      {
+        "Email": "usuario.teste03@exemplo.local",
+        "Nome": "Usuario Teste 03",
+        "Tipo": "ProviderId 102342792423186493672_tp_google_imap"
+      },
+      {
+        "Email": "usuario.teste01@exemplo.local",
+        "Nome": "Usuario Teste 01",
+        "Tipo": "ProviderId 113532605020831633221_tp_google_imap"
+      },
+      {
+        "Email": "usuario.teste04@exemplo.local",
+        "Nome": "Usuario Teste 04",
+        "Tipo": "ProviderId 115893920582915366009_tp_google_imap"
+      },
+      {
+        "Email": "usuario.teste05@exemplo.local",
+        "Nome": "",
+        "Tipo": "ProviderId usuario.teste05@exemplo.local"
+      },
+      {
+        "Email": "usuario.teste06@exemplo.local",
+        "Nome": "",
+        "Tipo": "ProviderId usuario.teste06@exemplo.local"
+      }
+    ],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "presente sem e-mail identificado",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 11 Home Single Language",
+    "Edicao": "CoreSingleLanguage",
+    "Versao": "25H2",
+    "Build": "10.0.26200.8973",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2025-04-25",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+    "CPUNucleos": 4,
+    "CPUThreads": 8,
+    "MemoriaTotalGB": 11.8,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 2,
+    "MemoriaModulos": [
+      "8GB 2667MHz ADATA",
+      "4GB 2667MHz Smart Brazil"
+    ],
+    "GPU": "Intel(R) UHD Graphics",
+    "Discos": [
+      {
+        "Modelo": "HP SSD S700 500GB",
+        "TamanhoGB": 465.8,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "IDE"
+      },
+      {
+        "Modelo": "SAMSUNG MZALQ256HAJD-000L2",
+        "TamanhoGB": 238.5,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "SCSI"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "",
+        "TotalGB": 237.3,
+        "LivreGB": 16.3,
+        "LivrePct": 6.9,
+        "Serial": "VOLT0004",
+        "Duplicata": false
+      },
+      {
+        "Letra": "D:",
+        "Rotulo": "Backup",
+        "TotalGB": 465.8,
+        "LivreGB": 65.3,
+        "LivrePct": 14,
+        "Serial": "VOLT0005",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 98
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Intel(R) Wireless-AC 9462",
+        "MAC": "00:00:00:00:00:03",
+        "IPs": "10.0.0.5; fe80::4d9:e7d5:c035:72b9; 2804:1b1:f980:3ad7:e082:9c40:6a07:383; 2804:1b1:f980:3ad7:740d:12f6:d1f9:9828",
+        "Gateway": "10.0.0.1; fe80::ea45:8bff:fec1:ba70",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "EMPRESA TESTE LTDA",
+      "DeviceId": "00000000-0000-0000-0000-000000000002",
+      "WorkplaceJoined": "YES",
+      "TipoIngresso": "Entra ID registered (Workplace Join)"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": false,
+        "Atualizado": true,
+        "Caminho": "windowsdefender://"
+      },
+      {
+        "Produto": "Kaspersky Endpoint Security for Windows",
+        "Ativo": true,
+        "Atualizado": true,
+        "Caminho": "C:\\Program Files (x86)\\Kaspersky Lab\\KES.14.0.0\\remediation.exe"
+      }
+    ],
+    "KasperskyPresente": true,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "Teste01"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5123304",
+    "UltimoPatchData": "2026-08-12",
+    "DiasSemPatch": 1,
+    "RebootPendente": true,
+    "UltimaInstalacaoWU": "2026-08-12"
+  },
+  "Software": {
+    "Total": 27,
+    "Lista": [
+      {
+        "Nome": "4uKey for Android",
+        "Versao": "2.14.3.1",
+        "Fabricante": "TENORSHARE(HONGKONG)LIMITED",
+        "DataInstalacao": "2025-10-14"
+      },
+      {
+        "Nome": "Adobe Acrobat (64-bit)",
+        "Versao": "26.001.21771",
+        "Fabricante": "Adobe",
+        "DataInstalacao": "2026-08-02"
+      },
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.5.11",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "CapCut",
+        "Versao": "8.3.0.3497",
+        "Fabricante": "Bytedance Pte. Ltd.",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "ClickUp",
+        "Versao": "1.0",
+        "Fabricante": "Google\\Chrome",
+        "DataInstalacao": "2025-06-04"
+      },
+      {
+        "Nome": "Copilot",
+        "Versao": "150.0.4078.96",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-07-28"
+      },
+      {
+        "Nome": "Gemini",
+        "Versao": "1.0",
+        "Fabricante": "Google\\Chrome",
+        "DataInstalacao": "2025-05-06"
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "151.0.7922.109",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-08-12"
+      },
+      {
+        "Nome": "Hasleo Backup Suite",
+        "Versao": "5.4.2.1",
+        "Fabricante": "Hasleo Software",
+        "DataInstalacao": "2025-07-24"
+      },
+      {
+        "Nome": "Kaspersky Security Center Network Agent",
+        "Versao": "15.1.0.11795",
+        "Fabricante": "Kaspersky",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Kaspersky Endpoint Security for Windows",
+        "Versao": "14.0.0.504",
+        "Fabricante": "AO Kaspersky Lab",
+        "DataInstalacao": "2026-07-24"
+      },
+      {
+        "Nome": "Lenovo Now",
+        "Versao": "4.8.0.54",
+        "Fabricante": "Lenovo",
+        "DataInstalacao": "2026-08-12"
+      },
+      {
+        "Nome": "Lenovo Vantage Service",
+        "Versao": "5.1.2607.5",
+        "Fabricante": "Lenovo Group Ltd.",
+        "DataInstalacao": "2026-08-04"
+      },
+      {
+        "Nome": "Microsoft 365 Apps para Pequenos e Médios negócios - pt-br",
+        "Versao": "16.0.20228.20158",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "151.0.4129.78",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-08-12"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "26.139.0720.0007",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Teams Meeting Add-in for Microsoft Office",
+        "Versao": "1.26.18801",
+        "Fabricante": "Microsoft",
+        "DataInstalacao": "2026-08-03"
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.44.35211",
+        "Versao": "14.44.35211.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.44.35211",
+        "Versao": "14.44.35211.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Mozilla Maintenance Service",
+        "Versao": "148.0",
+        "Fabricante": "Mozilla",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Mozilla Thunderbird (x64 pt-BR)",
+        "Versao": "148.0.1",
+        "Fabricante": "Mozilla",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "OBS Studio",
+        "Versao": "31.0.3",
+        "Fabricante": "OBS Project",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "PassFab Android Unlock",
+        "Versao": "2.14.3.1",
+        "Fabricante": "TENORSHARE(HONGKONG)LIMITED",
+        "DataInstalacao": "2025-09-19"
+      },
+      {
+        "Nome": "TeamViewer",
+        "Versao": "15.80.4",
+        "Fabricante": "TeamViewer",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "UltData for Android 6.8.24.9",
+        "Versao": "6.8.24.9",
+        "Fabricante": "Tenorshare, Inc.",
+        "DataInstalacao": "2025-10-10"
+      },
+      {
+        "Nome": "WinRAR 7.23 (64-bit)",
+        "Versao": "7.23.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WinToUSB",
+        "Versao": "10.2",
+        "Fabricante": "Hasleo Software",
+        "DataInstalacao": "2025-12-02"
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "Microsoft 365",
+      "Itens": [
+        "Microsoft 365 Apps para Pequenos e Médios negócios - pt-br 16.0.20228.20158"
+      ]
+    },
+    {
+      "Categoria": "Office",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "Teams",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 26.139.0720.0007"
+      ]
+    },
+    {
+      "Categoria": "Kaspersky",
+      "Itens": [
+        "Kaspersky Security Center Network Agent 15.1.0.11795",
+        "Kaspersky Endpoint Security for Windows 14.0.0.504"
+      ]
+    },
+    {
+      "Categoria": "Adobe",
+      "Itens": [
+        "Adobe Acrobat (64-bit) 26.001.21771"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.5.11"
+      ]
+    },
+    {
+      "Categoria": "TeamViewer",
+      "Itens": [
+        "TeamViewer 15.80.4"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 151.0.7922.109"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 151.0.4129.78"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.23 (64-bit) 7.23.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "ColetaVersao": "1.8",
+  "ColetaData": "2026-09-16 16:20:19",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-03",
+    "NumeroSerie": "TESTE00003",
+    "Fabricante": "HP",
+    "Modelo": "HP ProBook 440 14 inch G9 Notebook PC",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": " ",
+    "BIOSVersao": "U85 Ver. 01.18.01",
+    "BIOSData": "2026-05-03"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-03\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-09-15 13:24:04",
+    "UptimeDias": 1.1,
+    "PerfisLocais": "conta.padrao"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "usuario.teste03@exemplo.local",
+    "NomeProvavel": "",
+    "Organizacao": "EMPRESA TESTE",
+    "OrigemIdentidade": "OneDrive corporativo",
+    "ContasOneDrive": [
+      {
+        "Tipo": "Business1",
+        "Email": "usuario.teste03@exemplo.local",
+        "Nome": "EMPRESA TESTE",
+        "Pasta": "C:\\Users\\conta.padrao\\EMPRESA TESTE",
+        "TenantId": "00000000-0000-0000-0000-000000000001"
+      }
+    ],
+    "ContasOffice": [],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "presente sem e-mail identificado",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 11 Pro",
+    "Edicao": "Professional",
+    "Versao": "25H2",
+    "Build": "10.0.26200.8875",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2026-09-15",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "CPUNucleos": 10,
+    "CPUThreads": 12,
+    "MemoriaTotalGB": 15.6,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 1,
+    "MemoriaModulos": [
+      "16GB 3200MHz Samsung"
+    ],
+    "GPU": "Intel(R) UHD Graphics",
+    "Discos": [
+      {
+        "Modelo": "SAMSUNG MZVL4512HBLU-00BH1",
+        "TamanhoGB": 476.9,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "SCSI"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "Windows ",
+        "TotalGB": 475.7,
+        "LivreGB": 385.4,
+        "LivrePct": 81,
+        "Serial": "VOLT0008",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 57
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Realtek RTL8852BE WiFi 6 802.11ax PCIe Adapter",
+        "MAC": "00:00:00:00:00:06",
+        "IPs": "10.0.0.9; fe80::3266:d23d:ee6c:8c5c; 2804:1b1:f981:f30d:98f9:91ad:ccdc:4301; 2804:1b1:f981:f30d:e249:fb71:e6dd:cdc5",
+        "Gateway": "10.0.0.1; fe80::ea45:8bff:fec1:ba70",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "",
+      "DeviceId": "",
+      "WorkplaceJoined": "NO",
+      "TipoIngresso": "Nenhum - fora de gestao"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": true,
+        "Atualizado": true,
+        "Caminho": "windowsdefender://"
+      }
+    ],
+    "KasperskyPresente": false,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5101650",
+    "UltimoPatchData": "2026-09-15",
+    "DiasSemPatch": 2,
+    "RebootPendente": true,
+    "UltimaInstalacaoWU": "2026-09-16"
+  },
+  "Software": {
+    "Total": 23,
+    "Lista": [
+      {
+        "Nome": "Adobe Acrobat (64-bit)",
+        "Versao": "26.002.21901",
+        "Fabricante": "Adobe",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.7.15",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Copilot",
+        "Versao": "153.0.4234.42",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-09-16"
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "153.0.8010.37",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "HP Connection Optimizer",
+        "Versao": "2.0.19.0",
+        "Fabricante": "HP Inc",
+        "DataInstalacao": "2023-09-13"
+      },
+      {
+        "Nome": "HP Documentation",
+        "Versao": "1.0.0.1",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "HP Notifications",
+        "Versao": "1.1.28.1",
+        "Fabricante": "HP",
+        "DataInstalacao": "2023-09-13"
+      },
+      {
+        "Nome": "HP Security Update Service",
+        "Versao": "4.4.33.1019",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "HP Sure Run Module",
+        "Versao": "5.0.5.118",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "HP Wolf Security",
+        "Versao": "4.3.20.873",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2023-09-13"
+      },
+      {
+        "Nome": "HP Wolf Security - Console",
+        "Versao": "11.1.8.1209",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "ICS",
+        "Versao": "3.0.17.0",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2023-09-13"
+      },
+      {
+        "Nome": "Microsoft 365 - en-us",
+        "Versao": "16.0.20326.20144",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft 365 - pt-br",
+        "Versao": "16.0.20326.20144",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "153.0.4234.32",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-09-16"
+      },
+      {
+        "Nome": "Microsoft Edge Update",
+        "Versao": "1.3.269.9",
+        "Fabricante": null,
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "26.158.0816.0003",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft OneNote - en-us",
+        "Versao": "16.0.20326.20144",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft OneNote - pt-br",
+        "Versao": "16.0.20326.20144",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Teams Meeting Add-in for Microsoft Office",
+        "Versao": "1.26.18801",
+        "Fabricante": "Microsoft",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "Microsoft Visual C++ v14 Redistributable (x64) - 14.50.35719",
+        "Versao": "14.50.35719.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Visual C++ v14 Redistributable (x86) - 14.50.35719",
+        "Versao": "14.50.35719.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WinRAR 7.23 (64-bit)",
+        "Versao": "7.23.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "Microsoft 365",
+      "Itens": [
+        "Microsoft 365 - en-us 16.0.20326.20144",
+        "Microsoft 365 - pt-br 16.0.20326.20144"
+      ]
+    },
+    {
+      "Categoria": "Office",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "Teams",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 26.158.0816.0003"
+      ]
+    },
+    {
+      "Categoria": "Adobe",
+      "Itens": [
+        "Adobe Acrobat (64-bit) 26.002.21901"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.7.15"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 153.0.8010.37"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 153.0.4234.32",
+        "Microsoft Edge Update 1.3.269.9"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.23 (64-bit) 7.23.0"
+      ]
+    },
+    {
+      "Categoria": "HP Wolf",
+      "Itens": [
+        "HP Wolf Security 4.3.20.873",
+        "HP Wolf Security - Console 11.1.8.1209"
+      ]
+    },
+    {
+      "Categoria": "HP Sure",
+      "Itens": [
+        "HP Sure Run Module 5.0.5.118"
+      ]
+    }
+  ]
+}

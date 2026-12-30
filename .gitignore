@@ -1,0 +1,25 @@
+# Dados coletados: contem nome e e-mail de pessoas (LGPD).
+# Nunca versionar inventario real.
+INV_*.json
+INV_*.txt
+# Excecao: fixtures anonimizadas (ver exemplos\LEIA-ME.md). Precisam do prefixo
+# INV_ porque e o que os scripts leem.
+!exemplos/INV_*.json
+DIAG_*.txt
+PAINEL_*.html
+
+# Saidas geradas
+Parque_*.csv
+Pendencias_*.csv
+Software_*.csv
+Parque_*.xlsx
+
+# Dependencias do gerador do playbook (reinstalar com npm install em docs\)
+node_modules/
+
+# Temporarios
+*.tmp
+*.bak
+~$*
+.DS_Store
+Thumbs.db

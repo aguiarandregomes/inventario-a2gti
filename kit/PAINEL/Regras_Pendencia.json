@@ -1,0 +1,42 @@
+{
+  "versao": "2.0",
+  "contrato": [
+    "Fonte unica das regras de pendencia. Lido pelo Consolidar_Inventario.ps1 e embutido no painel pelo Atualizar_Painel.ps1. Arquivo obrigatorio em producao, na mesma pasta dos dois.",
+    "campo: nome de um campo derivado, produzido pelo extrator de cada avaliador (ver 'campos').",
+    "N/D nunca gera pendencia: valor null, vazio ou iniciado por 'N/D' faz a regra nao ser avaliada.",
+    "Texto: comparacao exata, sem diferenciar maiusculas, apos remover espacos das pontas. Nunca regex nem substring, exceto op 'contem'.",
+    "Numero: o valor e convertido antes de comparar, nunca testado por tipo. Valor nao numerico conta como N/D.",
+    "antivirusOk respeita seguranca.antivirusObrigatorio do config.json: vazio exige qualquer antivirus ativo e atualizado no SecurityCenter2; preenchido cobra o produto indicado.",
+    "msg: {valor} e substituido pelo valor do campo. rotulo: texto curto da legenda do painel."
+  ],
+  "operadores": ["igual", "diferente", "em", "maior", "menor", "contem"],
+  "severidades": ["ALTA", "MEDIA", "BAIXA"],
+  "campos": {
+    "antivirusOk":     "Avaliado a partir de Seguranca.Antivirus (e Software.Lista quando seguranca.antivirusObrigatorio esta definido no config.json)",
+    "bitlockerC":      "Seguranca.BitLocker[Volume=C:].Protecao; null quando BitLocker veio como texto (sem elevacao)",
+    "discoSaude":      "Hardware.Discos[0].Saude",
+    "diasPatch":       "Atualizacoes.DiasSemPatch",
+    "livrePctC":       "Hardware.Volumes[Letra=C:].LivrePct",
+    "bateriaPct":      "Hardware.Bateria.SaudePct; null quando Bateria.Presente nao e true",
+    "ramGB":           "Hardware.MemoriaTotalGB",
+    "ativacao":        "SistemaOperacional.Ativacao",
+    "usuario":         "Identidade.UsuarioProvavel; vazio vira 'NAO IDENTIFICADO' (excecao ao N/D: a ausencia e o problema)",
+    "oneDrivePessoal": "Identidade.OneDrivePessoal",
+    "uptimeDias":      "Usuario.UptimeDias",
+    "tpm":             "Seguranca.TPMPresente; null quando nao e booleano"
+  },
+  "regras": [
+    { "id": "sem-antivirus",    "rotulo": "sem antivírus em dia",        "sev": "ALTA",  "tipo": "Antivírus",     "campo": "antivirusOk",     "op": "igual",     "valor": false,                  "msg": "Antivírus ausente, inativo ou desatualizado" },
+    { "id": "bitlocker-off",    "rotulo": "BitLocker desativado",        "sev": "ALTA",  "tipo": "Criptografia",  "campo": "bitlockerC",      "op": "em",        "valor": ["Off", "Unprotected"], "msg": "BitLocker desativado no volume C:" },
+    { "id": "disco-saude",      "rotulo": "disco não saudável",          "sev": "ALTA",  "tipo": "Disco",         "campo": "discoSaude",      "op": "diferente", "valor": "Healthy",              "msg": "Saúde do disco: {valor}" },
+    { "id": "patch-atrasado",   "rotulo": "+60d sem patch",              "sev": "ALTA",  "tipo": "Patch",         "campo": "diasPatch",       "op": "maior",     "valor": 60,                     "msg": "{valor} dias sem atualização do Windows" },
+    { "id": "disco-livre",      "rotulo": "<15% livre em C:",            "sev": "MEDIA", "tipo": "Disco",         "campo": "livrePctC",       "op": "menor",     "valor": 15,                     "msg": "Apenas {valor}% livres em C:" },
+    { "id": "bateria",          "rotulo": "bateria <70%",                "sev": "MEDIA", "tipo": "Bateria",       "campo": "bateriaPct",      "op": "menor",     "valor": 70,                     "msg": "Saúde da bateria em {valor}%" },
+    { "id": "ram",              "rotulo": "RAM <8GB",                    "sev": "MEDIA", "tipo": "Hardware",      "campo": "ramGB",           "op": "menor",     "valor": 8,                      "msg": "Apenas {valor} GB de RAM" },
+    { "id": "ativacao",         "rotulo": "Windows não ativado",         "sev": "MEDIA", "tipo": "Licenciamento", "campo": "ativacao",        "op": "diferente", "valor": "Ativado",              "msg": "Windows: {valor}" },
+    { "id": "identidade",       "rotulo": "sem identidade",              "sev": "MEDIA", "tipo": "Identidade",    "campo": "usuario",         "op": "igual",     "valor": "NAO IDENTIFICADO",     "msg": "Não foi possível identificar o usuário do equipamento" },
+    { "id": "onedrive-pessoal", "rotulo": "OneDrive pessoal",            "sev": "MEDIA", "tipo": "Compliance",    "campo": "oneDrivePessoal", "op": "contem",    "valor": "@",                    "msg": "OneDrive pessoal configurado: {valor}" },
+    { "id": "uptime",           "rotulo": "+30d sem reinício completo",  "sev": "BAIXA", "tipo": "Operação",      "campo": "uptimeDias",      "op": "maior",     "valor": 30,                     "msg": "{valor} dias sem reinício completo" },
+    { "id": "tpm",              "rotulo": "TPM ausente",                 "sev": "BAIXA", "tipo": "Hardware",      "campo": "tpm",             "op": "igual",     "valor": false,                  "msg": "TPM ausente ou desabilitado" }
+  ]
+}

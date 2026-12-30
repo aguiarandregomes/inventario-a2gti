@@ -1,0 +1,78 @@
+{
+  "versaoSchema": "1.0",
+  "empresa": {
+    "nome": "A2GTI",
+    "equipe": "TI A2GTI",
+    "slug": "A2GTI",
+    "responsavel": "TI A2GTI",
+    "emailSuporte": ""
+  },
+  "produto": {
+    "nome": "Inventário de Equipamentos",
+    "subtitulo": "Parque de equipamentos",
+    "pastaLocal": "InventarioTI",
+    "nomeTarefa": "InventarioTI - Coleta"
+  },
+  "entrega": {
+    "modo": "onedrive",
+    "biblioteca": "INVENTARIO",
+    "marcador": "_DESTINO_INVENTARIO.txt",
+    "caminho": ""
+  },
+  "seguranca": {
+    "antivirusObrigatorio": "",
+    "agentesEndpoint": [
+      "CrowdStrike",
+      "SentinelOne",
+      "Sophos",
+      "Defender",
+      "Kaspersky",
+      "Bitdefender",
+      "ESET",
+      "Symantec",
+      "Trellix",
+      "McAfee",
+      "Trend Micro",
+      "FortiClient",
+      "Cortex",
+      "Malwarebytes",
+      "Avast",
+      "AVG",
+      "Norton",
+      "WithSecure",
+      "Huntress",
+      "WatchGuard",
+      "Panda",
+      "HP Wolf",
+      "HP Sure"
+    ]
+  },
+  "softwareInteresse": [
+    "Microsoft 365",
+    "Office",
+    "Teams",
+    "OneDrive",
+    "Google Chrome",
+    "Edge",
+    "Firefox",
+    "Adobe",
+    "AnyDesk",
+    "TeamViewer",
+    "Zoom",
+    "Slack",
+    "Power BI",
+    "7-Zip",
+    "WinRAR"
+  ],
+  "marca": {
+    "logoArquivo": "logo.png",
+    "cores": {
+      "primaria": "#071D59",
+      "secundaria": "#103E9C",
+      "destaque": "#0BC5EC",
+      "sucesso": "#16A34A",
+      "alertaAlta": "#C7402F",
+      "fundoClaro": "#EAF3FF"
+    }
+  }
+}

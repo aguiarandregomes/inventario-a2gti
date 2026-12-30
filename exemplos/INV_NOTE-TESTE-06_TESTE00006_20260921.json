@@ -1,0 +1,217 @@
+{
+  "ColetaVersao": "1.8",
+  "ColetaData": "2026-09-21 10:26:53",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-06",
+    "NumeroSerie": "TESTE00006",
+    "Fabricante": "HP",
+    "Modelo": "HP 240 G6 Notebook PC",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": "",
+    "BIOSVersao": "F.58",
+    "BIOSData": "2024-08-29"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-06\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-09-18 16:32:49",
+    "UptimeDias": 2.7,
+    "PerfisLocais": "conta.padrao"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "NAO IDENTIFICADO",
+    "NomeProvavel": "",
+    "Organizacao": "",
+    "OrigemIdentidade": "nenhuma fonte respondeu",
+    "ContasOneDrive": [],
+    "ContasOffice": [],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "presente sem e-mail identificado",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 10 Pro",
+    "Edicao": "Professional",
+    "Versao": "22H2",
+    "Build": "10.0.19045.6466",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2026-09-18",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz",
+    "CPUNucleos": 2,
+    "CPUThreads": 4,
+    "MemoriaTotalGB": 11.9,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 2,
+    "MemoriaModulos": [
+      "8GB 2133MHz 0194",
+      "4GB 2133MHz 0194"
+    ],
+    "GPU": "Intel(R) HD Graphics 620",
+    "Discos": [
+      {
+        "Modelo": "KINGSTON SA400S37480G",
+        "TamanhoGB": 447.1,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "IDE"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "",
+        "TotalGB": 446.5,
+        "LivreGB": 410.5,
+        "LivrePct": 91.9,
+        "Serial": "VOLT0012",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 41
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Realtek RTL8723BE 802.11 bgn Wi-Fi Adapter",
+        "MAC": "00:00:00:00:00:10",
+        "IPs": "10.0.0.13; fe80::c576:e1b8:c01e:f46; 2804:1b1:f982:2cab:293a:2c5c:f091:b1cf; 2804:1b1:f982:2cab:5ea2:c41:d4d3:6099",
+        "Gateway": "10.0.0.1; fe80::ea45:8bff:fec1:ba70",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "",
+      "DeviceId": "",
+      "WorkplaceJoined": "NO",
+      "TipoIngresso": "Nenhum - fora de gestao"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": true,
+        "Atualizado": false,
+        "Caminho": "windowsdefender://"
+      }
+    ],
+    "KasperskyPresente": false,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5058526",
+    "UltimoPatchData": "2026-09-18",
+    "DiasSemPatch": 3,
+    "RebootPendente": false,
+    "UltimaInstalacaoWU": "1601-01-01"
+  },
+  "Software": {
+    "Total": 7,
+    "Lista": [
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.7.15",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "ELAN Touchpad 18.2.30.3_X64_WHQL",
+        "Versao": "18.2.30.3",
+        "Fabricante": "ELAN Microelectronic Corp.",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "153.0.8010.53",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-09-21"
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "92.0.902.67",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-09-18"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "21.220.1024.0005",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Realtek High Definition Audio Driver",
+        "Versao": "6.0.1.8544",
+        "Fabricante": "Realtek Semiconductor Corp.",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WinRAR 7.23 (64-bit)",
+        "Versao": "7.23.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 21.220.1024.0005"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.7.15"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 153.0.8010.53"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 92.0.902.67"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.23 (64-bit) 7.23.0"
+      ]
+    }
+  ]
+}

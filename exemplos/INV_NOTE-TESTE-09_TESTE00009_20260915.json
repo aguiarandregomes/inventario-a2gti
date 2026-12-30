@@ -1,0 +1,182 @@
+{
+  "ColetaVersao": "1.7",
+  "ColetaData": "2026-09-15 12:39:38",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-09",
+    "NumeroSerie": "TESTE00009",
+    "Fabricante": "HP",
+    "Modelo": "HP ProBook 440 G5",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": " ",
+    "BIOSVersao": "Q85 Ver. 01.23.00",
+    "BIOSData": "2022-11-28"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-09\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-09-15 12:17:39",
+    "UptimeDias": 0,
+    "PerfisLocais": "conta.padrao"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "usuario.teste01@exemplo.local",
+    "NomeProvavel": "",
+    "Organizacao": "EMPRESA TESTE",
+    "OrigemIdentidade": "OneDrive corporativo",
+    "ContasOneDrive": [
+      {
+        "Tipo": "Business1",
+        "Email": "usuario.teste01@exemplo.local",
+        "Nome": "EMPRESA TESTE",
+        "Pasta": "",
+        "TenantId": "00000000-0000-0000-0000-000000000001"
+      }
+    ],
+    "ContasOffice": [],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "presente sem e-mail identificado",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 11 Pro",
+    "Edicao": "Professional",
+    "Versao": "25H2",
+    "Build": "10.0.26200.6584",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2026-09-15",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "CPUNucleos": 4,
+    "CPUThreads": 8,
+    "MemoriaTotalGB": 7.9,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 1,
+    "MemoriaModulos": [
+      "8GB 2400MHz Adata"
+    ],
+    "GPU": "Intel(R) UHD Graphics 620",
+    "Discos": [
+      {
+        "Modelo": "HP SSD S700 500GB",
+        "TamanhoGB": 465.8,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "IDE"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "",
+        "TotalGB": 464.8,
+        "LivreGB": 429.8,
+        "LivrePct": 92.5,
+        "Serial": "VOLT0007",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 91
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Intel(R) Dual Band Wireless-AC 3168",
+        "MAC": "00:00:00:00:00:05",
+        "IPs": "10.0.0.8; fe80::ddbf:7594:b793:9dd4; 2804:1b1:f981:f30d:2cf0:88e6:748f:30cd; 2804:1b1:f981:f30d:8dd6:1613:7134:1ea7",
+        "Gateway": "10.0.0.1; fe80::ea45:8bff:fec1:ba70",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "",
+      "DeviceId": "",
+      "WorkplaceJoined": "NO",
+      "TipoIngresso": "Nenhum - fora de gestao"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": true,
+        "Atualizado": true,
+        "Caminho": "windowsdefender://"
+      }
+    ],
+    "KasperskyPresente": false,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5065426",
+    "UltimoPatchData": "2025-09-15",
+    "DiasSemPatch": 366,
+    "RebootPendente": true,
+    "UltimaInstalacaoWU": "2026-09-15"
+  },
+  "Software": {
+    "Total": 3,
+    "Lista": [
+      {
+        "Nome": "Conexant ISST Audio",
+        "Versao": "9.0.278.150",
+        "Fabricante": "Conexant",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "153.0.4234.32",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "26.158.0816.0003",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 26.158.0816.0003"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 153.0.4234.32"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "ColetaVersao": "1.7",
+  "ColetaData": "2026-08-21 11:46:23",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "SINT-DISCO",
+    "NumeroSerie": "SINTETICO02",
+    "Fabricante": "HP",
+    "Modelo": "HP ProBook 440 14 inch G9 Notebook PC",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": " ",
+    "BIOSVersao": "U85 Ver. 01.18.01",
+    "BIOSData": "2026-05-03"
+  },
+  "Usuario": {
+    "UsuarioLogado": "SINT-DISCO\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-08-16 21:58:03",
+    "UptimeDias": 4.6,
+    "PerfisLocais": "conta.teste04; conta.padrao"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "usuario.sintetico02@exemplo.local",
+    "NomeProvavel": "",
+    "Organizacao": "EMPRESA TESTE",
+    "OrigemIdentidade": "OneDrive corporativo",
+    "ContasOneDrive": [
+      {
+        "Tipo": "Business1",
+        "Email": "usuario.sintetico02@exemplo.local",
+        "Nome": "EMPRESA TESTE",
+        "Pasta": "C:\\Users\\conta.padrao\\OneDrive - EMPRESA TESTE",
+        "TenantId": "00000000-0000-0000-0000-000000000001"
+      }
+    ],
+    "ContasOffice": [],
+    "CacheWindows": [
+      "pessoal.teste01@exemplo.com"
+    ],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 11 Pro",
+    "Edicao": "Professional",
+    "Versao": "25H2",
+    "Build": "10.0.26200.9168",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2026-03-18",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "12th Gen Intel(R) Core(TM) i7-1255U",
+    "CPUNucleos": 10,
+    "CPUThreads": 12,
+    "MemoriaTotalGB": 15.6,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 1,
+    "MemoriaModulos": [
+      "16GB 3200MHz Samsung"
+    ],
+    "GPU": "Intel(R) UHD Graphics",
+    "Discos": [
+      {
+        "Modelo": "SAMSUNG MZVL4512HBLU-00BH1",
+        "TamanhoGB": 476.9,
+        "Tipo": "SSD",
+        "Saude": "Warning",
+        "Interface": "SCSI"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "Windows ",
+        "TotalGB": 475.7,
+        "LivreGB": 195.5,
+        "LivrePct": 41.1,
+        "Serial": "VOLT0006",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 16
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Realtek RTL8852BE WiFi 6 802.11ax PCIe Adapter",
+        "MAC": "00:00:00:00:00:04",
+        "IPs": "10.0.0.7; fe80::d30a:c5af:1c6d:c02d; 2804:7f0:a211:9304:dcfe:2b9b:1ed9:9909; 2804:7f0:a211:9304:d480:ff49:f6d0:75de",
+        "Gateway": "10.0.0.1; fe80::dac6:78ff:fe22:a1b0",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "EMPRESA TESTE",
+      "DeviceId": "00000000-0000-0000-0000-000000000003",
+      "WorkplaceJoined": "YES",
+      "TipoIngresso": "Entra ID registered (Workplace Join)"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": false,
+        "Atualizado": true,
+        "Caminho": "windowsdefender://"
+      },
+      {
+        "Produto": "Kaspersky Endpoint Security for Windows",
+        "Ativo": true,
+        "Atualizado": true,
+        "Caminho": "C:\\Program Files (x86)\\Kaspersky Lab\\KES.14.0.0\\remediation.exe"
+      }
+    ],
+    "KasperskyPresente": true,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5121003",
+    "UltimoPatchData": "2026-08-12",
+    "DiasSemPatch": 9,
+    "RebootPendente": false,
+    "UltimaInstalacaoWU": "2026-08-19"
+  },
+  "Software": {
+    "Total": 55,
+    "Lista": [
+      {
+        "Nome": "Adobe Acrobat (64-bit)",
+        "Versao": "26.001.21789",
+        "Fabricante": "Adobe",
+        "DataInstalacao": "2026-08-11"
+      },
+      {
+        "Nome": "Antigravity 2.1.4",
+        "Versao": "2.1.4",
+        "Fabricante": "Google",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Antigravity IDE (User)",
+        "Versao": "2.0.4",
+        "Fabricante": "Google",
+        "DataInstalacao": "2026-06-16"
+      },
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.0.12",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Blackmagic RAW Common Components",
+        "Versao": "5.1",
+        "Fabricante": "Blackmagic Design",
+        "DataInstalacao": "2026-07-28"
+      },
+      {
+        "Nome": "Canva",
+        "Versao": "1.123.1",
+        "Fabricante": "Canva Pty Ltd",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "CapCut",
+        "Versao": "9.3.0.3970",
+        "Fabricante": "Bytedance Pte. Ltd.",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Claude Code",
+        "Versao": "2.1.185",
+        "Fabricante": "Anthropic PBC",
+        "DataInstalacao": "2026-06-22"
+      },
+      {
+        "Nome": "ClickUp",
+        "Versao": "3.5.163.0",
+        "Fabricante": "ClickUp",
+        "DataInstalacao": "2026-04-08"
+      },
+      {
+        "Nome": "ClickUp 3.5.262",
+        "Versao": "3.5.262",
+        "Fabricante": "ClickUp",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "DaVinci Resolve",
+        "Versao": "21.0.20004",
+        "Fabricante": "Blackmagic Design",
+        "DataInstalacao": "2026-07-28"
+      },
+      {
+        "Nome": "DaVinci Resolve Control Panels",
+        "Versao": "2.3.5.0",
+        "Fabricante": "Blackmagic Design",
+        "DataInstalacao": "2026-07-28"
+      },
+      {
+        "Nome": "Deno",
+        "Versao": "2.8.1",
+        "Fabricante": "Deno Land Inc.",
+        "DataInstalacao": "2026-06-01"
+      },
+      {
+        "Nome": "Fairlight Audio Accelerator Utility",
+        "Versao": "1.0.15",
+        "Fabricante": "Blackmagic Design",
+        "DataInstalacao": "2026-07-28"
+      },
+      {
+        "Nome": "FFmpeg for yt-dlp",
+        "Versao": "N-124279-g0f6ba39122-20260430",
+        "Fabricante": "yt-dlp",
+        "DataInstalacao": "2026-06-01"
+      },
+      {
+        "Nome": "Git",
+        "Versao": "2.54.0",
+        "Fabricante": "The Git Development Community",
+        "DataInstalacao": "2026-06-26"
+      },
+      {
+        "Nome": "GitHub Desktop",
+        "Versao": "3.5.12",
+        "Fabricante": "GitHub, Inc.",
+        "DataInstalacao": "2026-06-01"
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "151.0.7922.173",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-08-20"
+      },
+      {
+        "Nome": "Google Drive",
+        "Versao": "130.0.2.0",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "HitPaw Edimakor 5.1.3.1",
+        "Versao": "5.1.3.1",
+        "Fabricante": "HitPaw Software",
+        "DataInstalacao": "2026-08-07"
+      },
+      {
+        "Nome": "HP Connection Optimizer",
+        "Versao": "2.0.20.0",
+        "Fabricante": "HP Inc",
+        "DataInstalacao": "2026-03-20"
+      },
+      {
+        "Nome": "HP Documentation",
+        "Versao": "1.0.0.1",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "HP Enabling Services",
+        "Versao": "0.2.10",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-06-03"
+      },
+      {
+        "Nome": "HP Notifications",
+        "Versao": "1.1.31.56",
+        "Fabricante": "HP",
+        "DataInstalacao": "2026-03-20"
+      },
+      {
+        "Nome": "HP One Agent",
+        "Versao": "1.2.007.1708",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-03-20"
+      },
+      {
+        "Nome": "HP PSDr NTService Component",
+        "Versao": "11.8.0.0",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-06-03"
+      },
+      {
+        "Nome": "HP Security Update Service",
+        "Versao": "4.4.33.1019",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-08-11"
+      },
+      {
+        "Nome": "HP Sure Run Module",
+        "Versao": "5.0.5.118",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-08-11"
+      },
+      {
+        "Nome": "HP Wolf Security",
+        "Versao": "4.4.33.1019",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-08-11"
+      },
+      {
+        "Nome": "HP Wolf Security - Console",
+        "Versao": "11.1.8.1209",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-08-11"
+      },
+      {
+        "Nome": "ICS",
+        "Versao": "3.0.17.0",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2023-09-13"
+      },
+      {
+        "Nome": "JOPDF 2.2.4.1",
+        "Versao": "2.2.4.1",
+        "Fabricante": "JOPDF. All rights reserved.",
+        "DataInstalacao": "2026-05-21"
+      },
+      {
+        "Nome": "Kaspersky Security Center Network Agent",
+        "Versao": "15.1.0.11795",
+        "Fabricante": "Kaspersky",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Kaspersky Endpoint Security for Windows",
+        "Versao": "14.0.0.504",
+        "Fabricante": "AO Kaspersky Lab",
+        "DataInstalacao": "2026-07-06"
+      },
+      {
+        "Nome": "Microsoft .NET Runtime - 10.0.11 (x64)",
+        "Versao": "10.0.11.36323",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-08-12"
+      },
+      {
+        "Nome": "Microsoft 365 Apps para Pequenos e Médios negócios - pt-br",
+        "Versao": "16.0.19725.20190",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "151.0.4129.93",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-08-18"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "26.139.0720.0007",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft OneNote - en-us",
+        "Versao": "16.0.19725.20190",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft OneNote - pt-br",
+        "Versao": "16.0.19725.20190",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Teams Meeting Add-in for Microsoft Office",
+        "Versao": "1.26.18801",
+        "Fabricante": "Microsoft",
+        "DataInstalacao": "2026-08-04"
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40664",
+        "Versao": "12.0.40664.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2013 Redistributable (x86) - 12.0.40664",
+        "Versao": "12.0.40664.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.44.35211",
+        "Versao": "14.44.35211.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.44.35211",
+        "Versao": "14.44.35211.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Node.js",
+        "Versao": "24.18.0",
+        "Fabricante": "Node.js Foundation",
+        "DataInstalacao": "2026-06-26"
+      },
+      {
+        "Nome": "Notion 7.23.0",
+        "Versao": "7.23.0",
+        "Fabricante": "Notion Labs, Inc",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "PowerToys (Preview) x64",
+        "Versao": "0.100.2",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-06-26"
+      },
+      {
+        "Nome": "PuTTY release 0.84 (64-bit)",
+        "Versao": "0.84.0.0",
+        "Fabricante": "Simon Tatham",
+        "DataInstalacao": "2026-05-25"
+      },
+      {
+        "Nome": "Shotcut",
+        "Versao": "26.4.30",
+        "Fabricante": "Meltytech",
+        "DataInstalacao": "2026-06-09"
+      },
+      {
+        "Nome": "Web PKI",
+        "Versao": "2.14.0.0",
+        "Fabricante": "Lacuna Software",
+        "DataInstalacao": "2026-03-23"
+      },
+      {
+        "Nome": "Windhawk v1.7.3",
+        "Versao": "1.7.3",
+        "Fabricante": "Ramen Software",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WinRAR 7.23 (64-bit)",
+        "Versao": "7.23.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WXP Insights Agent",
+        "Versao": "5.26.114",
+        "Fabricante": "HP Inc.",
+        "DataInstalacao": "2026-08-03"
+      },
+      {
+        "Nome": "yt-dlp",
+        "Versao": "2026.03.17",
+        "Fabricante": "yt-dlp",
+        "DataInstalacao": "2026-06-01"
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "Microsoft 365",
+      "Itens": [
+        "Microsoft 365 Apps para Pequenos e Médios negócios - pt-br 16.0.19725.20190"
+      ]
+    },
+    {
+      "Categoria": "Office",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "Teams",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 26.139.0720.0007"
+      ]
+    },
+    {
+      "Categoria": "Kaspersky",
+      "Itens": [
+        "Kaspersky Security Center Network Agent 15.1.0.11795",
+        "Kaspersky Endpoint Security for Windows 14.0.0.504"
+      ]
+    },
+    {
+      "Categoria": "Adobe",
+      "Itens": [
+        "Adobe Acrobat (64-bit) 26.001.21789"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.0.12"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 151.0.7922.173"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 151.0.4129.93"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.23 (64-bit) 7.23.0"
+      ]
+    },
+    {
+      "Categoria": "HP Wolf",
+      "Itens": [
+        "HP Wolf Security 4.4.33.1019",
+        "HP Wolf Security - Console 11.1.8.1209"
+      ]
+    },
+    {
+      "Categoria": "HP Sure",
+      "Itens": [
+        "HP Sure Run Module 5.0.5.118"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "playbook-inventario-equipamentos",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Gerador do Playbook do Kit de Inventario de Equipamentos (.docx)",
+  "main": "gerar_playbook.js",
+  "scripts": {
+    "gerar": "node gerar_playbook.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "docx": "^9.8.1"
+  }
+}

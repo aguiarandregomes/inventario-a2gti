@@ -1,0 +1,256 @@
+{
+  "ColetaVersao": "1.7",
+  "ColetaData": "2026-09-15 14:39:54",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-07",
+    "NumeroSerie": "TESTE00007",
+    "Fabricante": "HP",
+    "Modelo": "HP ProBook 440 G5",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": " ",
+    "BIOSVersao": "Q85 Ver. 01.30.00",
+    "BIOSData": "2024-11-19"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-07\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2025-01-10 14:48:03",
+    "UptimeDias": 613,
+    "PerfisLocais": "conta.padrao"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "NAO IDENTIFICADO",
+    "NomeProvavel": "",
+    "Organizacao": "",
+    "OrigemIdentidade": "nenhuma fonte respondeu",
+    "ContasOneDrive": [],
+    "ContasOffice": [],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "presente sem e-mail identificado",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 11 Pro",
+    "Edicao": "Professional",
+    "Versao": "23H2",
+    "Build": "10.0.22631.4602",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2024-04-04",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+    "CPUNucleos": 4,
+    "CPUThreads": 8,
+    "MemoriaTotalGB": 15.9,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 2,
+    "MemoriaModulos": [
+      "8GB 2400MHz Unknown - [0x9B85]",
+      "8GB 2400MHz SMART"
+    ],
+    "GPU": "Intel(R) UHD Graphics 620",
+    "Discos": [
+      {
+        "Modelo": "KINGSTON SA400S37960G",
+        "TamanhoGB": 894.3,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "IDE"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "",
+        "TotalGB": 209.7,
+        "LivreGB": 154.3,
+        "LivrePct": 73.6,
+        "Serial": "VOLT0001",
+        "Duplicata": false
+      },
+      {
+        "Letra": "D:",
+        "Rotulo": "Novo volume",
+        "TotalGB": 683.6,
+        "LivreGB": 660.6,
+        "LivrePct": 96.6,
+        "Serial": "VOLT0002",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 8
+    },
+    "Monitores": [
+      " (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Intel(R) Dual Band Wireless-AC 3168",
+        "MAC": "00:00:00:00:00:01",
+        "IPs": "10.0.0.3; fe80::c365:d502:2069:4573; 2804:1b1:f981:f30d:dcf4:fb05:e257:155f; 2804:1b1:f981:f30d:ee02:19f6:f9c1:1a75",
+        "Gateway": "10.0.0.1; fe80::ea45:8bff:fec1:ba70",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "",
+      "DeviceId": "",
+      "WorkplaceJoined": "NO",
+      "TipoIngresso": "Nenhum - fora de gestao"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": true,
+        "Atualizado": true,
+        "Caminho": "windowsdefender://"
+      }
+    ],
+    "KasperskyPresente": false,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5046729",
+    "UltimoPatchData": "2025-01-10",
+    "DiasSemPatch": 614,
+    "RebootPendente": false,
+    "UltimaInstalacaoWU": "2026-09-15"
+  },
+  "Software": {
+    "Total": 11,
+    "Lista": [
+      {
+        "Nome": "Adobe Acrobat (64-bit)",
+        "Versao": "26.002.21901",
+        "Fabricante": "Adobe",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.7.15",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Conexant ISST Audio",
+        "Versao": "9.0.278.150",
+        "Fabricante": "Conexant",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "153.0.8010.37",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-09-15"
+      },
+      {
+        "Nome": "Intel(R) Chipset Device Software",
+        "Versao": "10.1.19444.8378",
+        "Fabricante": "Intel(R) Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Intel(R) Management Engine Components",
+        "Versao": "2351.5.48.0",
+        "Fabricante": "Intel Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "131.0.2903.112",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2025-01-10"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "24.232.1118.0003",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Update Health Tools",
+        "Versao": "5.72.0.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2024-05-08"
+      },
+      {
+        "Nome": "Synaptics Pointing Device Driver",
+        "Versao": "19.4.3.166",
+        "Fabricante": "Synaptics Incorporated",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "WinRAR 7.23 (64-bit)",
+        "Versao": "7.23.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 24.232.1118.0003"
+      ]
+    },
+    {
+      "Categoria": "Adobe",
+      "Itens": [
+        "Adobe Acrobat (64-bit) 26.002.21901"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.7.15"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 153.0.8010.37"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 131.0.2903.112"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.23 (64-bit) 7.23.0"
+      ]
+    }
+  ]
+}

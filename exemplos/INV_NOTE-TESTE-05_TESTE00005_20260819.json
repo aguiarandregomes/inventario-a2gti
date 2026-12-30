@@ -1,0 +1,359 @@
+{
+  "ColetaVersao": "1.7",
+  "ColetaData": "2026-08-19 10:38:11",
+  "ColetaAdmin": false,
+  "Equipamento": {
+    "Hostname": "NOTE-TESTE-05",
+    "NumeroSerie": "TESTE00005",
+    "Fabricante": "HP",
+    "Modelo": "HP 240 G6 Notebook PC",
+    "TipoChassi": "Notebook",
+    "EhNotebook": true,
+    "PatrimonioBIOS": "",
+    "BIOSVersao": "F.55",
+    "BIOSData": "2023-08-28"
+  },
+  "Usuario": {
+    "UsuarioLogado": "NOTE-TESTE-05\\conta.padrao",
+    "NomeExibicao": "",
+    "UltimoBoot": "2026-07-06 10:39:53",
+    "UptimeDias": 44,
+    "PerfisLocais": "conta.padrao"
+  },
+  "Identidade": {
+    "UsuarioProvavel": "usuario.teste10@exemplo.local",
+    "NomeProvavel": "Usuario Teste 05",
+    "Organizacao": "EMPRESA TESTE",
+    "OrigemIdentidade": "OneDrive corporativo",
+    "ContasOneDrive": [
+      {
+        "Tipo": "Business1",
+        "Email": "usuario.teste10@exemplo.local",
+        "Nome": "EMPRESA TESTE",
+        "Pasta": "C:\\Users\\conta.padrao\\OneDrive - EMPRESA TESTE LTDA",
+        "TenantId": "00000000-0000-0000-0000-000000000001"
+      }
+    ],
+    "ContasOffice": [
+      {
+        "Email": "usuario.teste10@exemplo.local",
+        "Nome": "Usuario Teste 05",
+        "Tipo": "ProviderId 107058567618037463265_tp_google_imap"
+      }
+    ],
+    "CacheWindows": [],
+    "ContaExecucao": "",
+    "UpnSessao": "",
+    "OneDrivePessoal": "",
+    "LoginWindowsGenerico": true
+  },
+  "SistemaOperacional": {
+    "Nome": "Microsoft Windows 10 Pro",
+    "Edicao": "Professional",
+    "Versao": "22H2",
+    "Build": "10.0.19045.6466",
+    "Arquitetura": "64 bits",
+    "DataInstalacao": "2025-04-25",
+    "Idioma": "pt-BR",
+    "Ativacao": "Ativado",
+    "CanalWU": ""
+  },
+  "Hardware": {
+    "CPU": "Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz",
+    "CPUNucleos": 2,
+    "CPUThreads": 4,
+    "MemoriaTotalGB": 15.9,
+    "MemoriaSlots": 2,
+    "MemoriaSlotsUsados": 2,
+    "MemoriaModulos": [
+      "8GB 2133MHz 859B",
+      "8GB 2133MHz A-DATA Technology"
+    ],
+    "GPU": "Intel(R) HD Graphics 620",
+    "Discos": [
+      {
+        "Modelo": "KINGSTON SA400S37480G",
+        "TamanhoGB": 447.1,
+        "Tipo": "SSD",
+        "Saude": "Healthy",
+        "Interface": "IDE"
+      }
+    ],
+    "Volumes": [
+      {
+        "Letra": "C:",
+        "Rotulo": "",
+        "TotalGB": 446.5,
+        "LivreGB": 340.2,
+        "LivrePct": 76.2,
+        "Serial": "VOLT0010",
+        "Duplicata": false
+      }
+    ],
+    "Bateria": {
+      "Presente": true,
+      "SaudePct": "N/D (requer admin)",
+      "CargaAtualPct": 93
+    },
+    "Monitores": [
+      " (0)",
+      "SFPCB24180FHD (0)"
+    ]
+  },
+  "Rede": {
+    "Dominio": "WORKGROUP",
+    "ParteDominio": false,
+    "Adaptadores": [
+      {
+        "Descricao": "Realtek RTL8723BE 802.11 bgn Wi-Fi Adapter",
+        "MAC": "00:00:00:00:00:08",
+        "IPs": "10.0.0.11; fe80::5cbc:e897:701f:afcd; 2804:7f0:3d7:2bfb:c866:377c:741:58cb; 2804:7f0:3d7:2bfb:284c:8b00:406c:a7e6",
+        "Gateway": "10.0.0.1; fe80::920a:62ff:fee0:22a0",
+        "DHCP": true
+      }
+    ],
+    "IngressoEntra": {
+      "AzureADJoined": "NO",
+      "DomainJoined": "NO",
+      "Tenant": "EMPRESA TESTE LTDA",
+      "DeviceId": "00000000-0000-0000-0000-000000000004",
+      "WorkplaceJoined": "YES",
+      "TipoIngresso": "Entra ID registered (Workplace Join)"
+    }
+  },
+  "Seguranca": {
+    "Antivirus": [
+      {
+        "Produto": "Windows Defender",
+        "Ativo": false,
+        "Atualizado": true,
+        "Caminho": "windowsdefender://"
+      },
+      {
+        "Produto": "Kaspersky Endpoint Security for Windows",
+        "Ativo": true,
+        "Atualizado": true,
+        "Caminho": "C:\\Program Files (x86)\\Kaspersky Lab\\KES.14.0.0\\remediation.exe"
+      }
+    ],
+    "KasperskyPresente": true,
+    "HPWolfPresente": false,
+    "AgentesEndpoint": [],
+    "BitLocker": "N/D (requer execucao como administrador)",
+    "TPMPresente": "N/D",
+    "TPMVersao": "N/D",
+    "SecureBoot": "N/D",
+    "Firewall": "Domain=True; Private=True; Public=True",
+    "AdminsLocais": [
+      "Administrador",
+      "conta.padrao"
+    ]
+  },
+  "Atualizacoes": {
+    "UltimoPatch": "KB5071959",
+    "UltimoPatchData": "2025-12-17",
+    "DiasSemPatch": 245,
+    "RebootPendente": false,
+    "UltimaInstalacaoWU": "2026-08-18"
+  },
+  "Software": {
+    "Total": 22,
+    "Lista": [
+      {
+        "Nome": "Adobe Acrobat (64-bit)",
+        "Versao": "25.001.21151",
+        "Fabricante": "Adobe",
+        "DataInstalacao": "2026-02-06"
+      },
+      {
+        "Nome": "AnyDesk",
+        "Versao": "ad 9.0.10",
+        "Fabricante": "AnyDesk Software GmbH",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "ClickUp",
+        "Versao": "3.5.150.0",
+        "Fabricante": "ClickUp",
+        "DataInstalacao": "2025-12-15"
+      },
+      {
+        "Nome": "ClickUp 3.5.262",
+        "Versao": "3.5.262",
+        "Fabricante": "ClickUp",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Copilot",
+        "Versao": "152.0.4191.34",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-08-19"
+      },
+      {
+        "Nome": "Email – usuario.teste11@exemplo.local",
+        "Versao": "1.0",
+        "Fabricante": "Google\\Chrome",
+        "DataInstalacao": "2025-12-17"
+      },
+      {
+        "Nome": "Google Chrome",
+        "Versao": "151.0.7922.138",
+        "Fabricante": "Google LLC",
+        "DataInstalacao": "2026-08-14"
+      },
+      {
+        "Nome": "Kaspersky Security Center Network Agent",
+        "Versao": "15.1.0.11795",
+        "Fabricante": "Kaspersky",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Kaspersky Endpoint Security for Windows",
+        "Versao": "14.0.0.504",
+        "Fabricante": "AO Kaspersky Lab",
+        "DataInstalacao": "2026-08-03"
+      },
+      {
+        "Nome": "McAfee Security Scan Plus",
+        "Versao": "4.2.817.1",
+        "Fabricante": "McAfee, LLC",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft 365 Apps para Pequenos e Médios negócios - pt-br",
+        "Versao": "16.0.20228.20190",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Edge",
+        "Versao": "151.0.4129.93",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2026-08-18"
+      },
+      {
+        "Nome": "Microsoft OneDrive",
+        "Versao": "26.139.0720.0007",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Teams Meeting Add-in for Microsoft Office",
+        "Versao": "1.26.18801",
+        "Fabricante": "Microsoft",
+        "DataInstalacao": "2026-08-05"
+      },
+      {
+        "Nome": "Microsoft Update Health Tools",
+        "Versao": "3.74.0.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2025-04-25"
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.44.35211",
+        "Versao": "14.44.35211.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "Microsoft Visual C++ 2015-2022 Redistributable (x86) - 14.44.35211",
+        "Versao": "14.44.35211.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": ""
+      },
+      {
+        "Nome": "MyExpense",
+        "Versao": "1.0",
+        "Fabricante": "Google\\Chrome",
+        "DataInstalacao": "2026-02-19"
+      },
+      {
+        "Nome": "Opera360",
+        "Versao": "1.0",
+        "Fabricante": "Google\\Chrome",
+        "DataInstalacao": "2026-03-09"
+      },
+      {
+        "Nome": "Plataforma de Gestão",
+        "Versao": "1.0",
+        "Fabricante": "Google\\Chrome",
+        "DataInstalacao": "2026-07-31"
+      },
+      {
+        "Nome": "Update for x64-based Windows Systems (KB5001716)",
+        "Versao": "8.94.0.0",
+        "Fabricante": "Microsoft Corporation",
+        "DataInstalacao": "2025-12-15"
+      },
+      {
+        "Nome": "WinRAR 7.13 (64-bit)",
+        "Versao": "7.13.0",
+        "Fabricante": "win.rar GmbH",
+        "DataInstalacao": ""
+      }
+    ]
+  },
+  "SoftwareRelevante": [
+    {
+      "Categoria": "Microsoft 365",
+      "Itens": [
+        "Microsoft 365 Apps para Pequenos e Médios negócios - pt-br 16.0.20228.20190"
+      ]
+    },
+    {
+      "Categoria": "Office",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "Teams",
+      "Itens": [
+        "Microsoft Teams Meeting Add-in for Microsoft Office 1.26.18801"
+      ]
+    },
+    {
+      "Categoria": "OneDrive",
+      "Itens": [
+        "Microsoft OneDrive 26.139.0720.0007"
+      ]
+    },
+    {
+      "Categoria": "Kaspersky",
+      "Itens": [
+        "Kaspersky Security Center Network Agent 15.1.0.11795",
+        "Kaspersky Endpoint Security for Windows 14.0.0.504"
+      ]
+    },
+    {
+      "Categoria": "Adobe",
+      "Itens": [
+        "Adobe Acrobat (64-bit) 25.001.21151"
+      ]
+    },
+    {
+      "Categoria": "AnyDesk",
+      "Itens": [
+        "AnyDesk ad 9.0.10"
+      ]
+    },
+    {
+      "Categoria": "Chrome",
+      "Itens": [
+        "Google Chrome 151.0.7922.138"
+      ]
+    },
+    {
+      "Categoria": "Edge",
+      "Itens": [
+        "Microsoft Edge 151.0.4129.93"
+      ]
+    },
+    {
+      "Categoria": "WinRAR",
+      "Itens": [
+        "WinRAR 7.13 (64-bit) 7.13.0"
+      ]
+    }
+  ]
+}
